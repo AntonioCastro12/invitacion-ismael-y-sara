@@ -787,6 +787,7 @@ function Rsvp() {
 
 function App() {
   const [entryStep, setEntryStep] = useState(0);
+  const glintsRef = useRef(null);
   const opened = entryStep === 3;
   useReveal(opened);
 
@@ -798,6 +799,26 @@ function App() {
     document.body.style.overflow = opened ? "" : "hidden";
     return () => {
       document.body.style.overflow = "";
+    };
+  }, [opened]);
+
+  useEffect(() => {
+    const layer = glintsRef.current;
+    if (!opened || !layer) return undefined;
+    let pauseTimer;
+    const handleScroll = () => {
+      layer.classList.add("is-scroll-active");
+      window.clearTimeout(pauseTimer);
+      pauseTimer = window.setTimeout(
+        () => layer.classList.remove("is-scroll-active"),
+        1200,
+      );
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.clearTimeout(pauseTimer);
+      layer.classList.remove("is-scroll-active");
     };
   }, [opened]);
 
@@ -822,7 +843,7 @@ function App() {
   return (
     <div className="app-shell" style={theme}>
       <div className="grain" aria-hidden="true" />
-      <div className="golden-glints" aria-hidden="true">
+      <div ref={glintsRef} className="golden-glints" aria-hidden="true">
         {Array.from({ length: 8 }, (_, index) => (
           <span key={index} />
         ))}
