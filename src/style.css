@@ -3943,3 +3943,136 @@ img {
     transition: none;
   }
 }
+.golden-glints {
+  position: fixed;
+  z-index: 11;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: min(100vw, 560px);
+  transform: translateX(-50%);
+  overflow: hidden;
+  pointer-events: none;
+}
+.golden-glints span {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fff7da 0 5%,
+    #d4af37 16%,
+    #d4af3760 34%,
+    transparent 72%
+  );
+  filter: drop-shadow(0 0 4px #d4af3750);
+  opacity: 0;
+  animation: golden-glint-fall 7.8s ease-in infinite;
+  will-change: opacity, transform;
+}
+.golden-glints span::before,
+.golden-glints span::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  border-radius: 50%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #d4af37b8 42%,
+    #fff4c4 50%,
+    #d4af37b8 58%,
+    transparent
+  );
+  content: "";
+}
+.golden-glints span::before {
+  width: 14px;
+  height: 1px;
+  transform: translate(-50%, -50%);
+}
+.golden-glints span::after {
+  width: 1px;
+  height: 14px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    #d4af37b8 42%,
+    #fff4c4 50%,
+    #d4af37b8 58%,
+    transparent
+  );
+  transform: translate(-50%, -50%);
+}
+.golden-glints span:nth-child(1) {
+  top: 14%;
+  left: 13%;
+  animation-delay: 0s;
+}
+.golden-glints span:nth-child(2) {
+  top: 23%;
+  right: 12%;
+  animation-delay: 2.1s;
+}
+.golden-glints span:nth-child(3) {
+  top: 48%;
+  left: 7%;
+  animation-delay: 4.2s;
+}
+.golden-glints span:nth-child(4) {
+  top: 59%;
+  right: 8%;
+  animation-delay: 1.3s;
+}
+.golden-glints span:nth-child(5) {
+  bottom: 17%;
+  left: 18%;
+  animation-delay: 3.4s;
+}
+.golden-glints span:nth-child(6) {
+  right: 18%;
+  bottom: 12%;
+  animation-delay: 5.5s;
+}
+.golden-glints span:nth-child(7) {
+  top: 34%;
+  left: 91%;
+  animation-delay: 2.8s;
+}
+.golden-glints span:nth-child(8) {
+  top: 78%;
+  left: 6%;
+  animation-delay: 6.1s;
+}
+@keyframes golden-glint-fall {
+  0% {
+    opacity: 0;
+    filter: drop-shadow(0 0 2px #d4af3720);
+    transform: translateY(-14px);
+  }
+  14% {
+    opacity: 0.46;
+  }
+  38% {
+    opacity: 0.62;
+    filter: drop-shadow(0 0 5px #d4af3760);
+    transform: translateY(12px);
+  }
+  78% {
+    opacity: 0.18;
+    transform: translateY(38px);
+  }
+  100% {
+    opacity: 0;
+    filter: drop-shadow(0 0 2px #d4af3720);
+    transform: translateY(48px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .golden-glints span {
+    animation: none;
+    opacity: 0;
+  }
+}

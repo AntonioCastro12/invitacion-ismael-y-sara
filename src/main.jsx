@@ -822,6 +822,11 @@ function App() {
   return (
     <div className="app-shell" style={theme}>
       <div className="grain" aria-hidden="true" />
+      <div className="golden-glints" aria-hidden="true">
+        {Array.from({ length: 8 }, (_, index) => (
+          <span key={index} />
+        ))}
+      </div>
       <Envelope
         step={entryStep}
         onOpen={revealInvitation}
