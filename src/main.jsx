@@ -95,7 +95,7 @@ function useReveal(active) {
   }, [active]);
 }
 
-function Envelope({ step, onOpen, onContinue, onEnter }) {
+function Envelope({ step, onOpen, onContinue, onEnter, onStartMusic }) {
   const [playing, setPlaying] = useState(false);
   const videoRef = useRef(null);
   const openedRef = useRef(false);
@@ -109,6 +109,7 @@ function Envelope({ step, onOpen, onContinue, onEnter }) {
   };
 
   const handleDoveClick = () => {
+    if (onStartMusic) onStartMusic();
     if (playing) {
       finishOpening();
       return;
@@ -953,9 +954,42 @@ function isAdminRoute() {
 function App() {
   const [adminMode, setAdminMode] = useState(isAdminRoute);
   const [entryStep, setEntryStep] = useState(0);
+  const [musicPlaying, setMusicPlaying] = useState(false);
+  const [musicStarted, setMusicStarted] = useState(false);
+  const audioRef = useRef(null);
   const glintsRef = useRef(null);
   const opened = entryStep === 3;
   useReveal(opened && !adminMode);
+
+  const startMusic = () => {
+    const audio = audioRef.current;
+    if (!audio || !invitation.musicUrl) return;
+    setMusicStarted(true);
+    if (!audio.paused) {
+      setMusicPlaying(true);
+      return;
+    }
+    audio.volume = 0.72;
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.then === "function") {
+      playPromise
+        .then(() => setMusicPlaying(true))
+        .catch(() => setMusicPlaying(false));
+    } else {
+      setMusicPlaying(true);
+    }
+  };
+
+  const toggleMusic = () => {
+    const audio = audioRef.current;
+    if (!audio || !invitation.musicUrl) return;
+    if (!audio.paused) {
+      audio.pause();
+      setMusicPlaying(false);
+      return;
+    }
+    startMusic();
+  };
 
   useEffect(() => {
     const syncRoute = () => setAdminMode(isAdminRoute());
@@ -1042,11 +1076,33 @@ function App() {
           <span key={index} />
         ))}
       </div>
+      {invitation.musicUrl && (
+        <audio
+          ref={audioRef}
+          src={invitation.musicUrl}
+          loop
+          preload="auto"
+          onPlay={() => setMusicPlaying(true)}
+          onPause={() => setMusicPlaying(false)}
+        />
+      )}
+      {invitation.musicUrl && (musicStarted || opened) && (
+        <button
+          type="button"
+          className={`floating-music-btn ${musicPlaying ? "is-playing" : ""}`}
+          onClick={toggleMusic}
+          aria-label={musicPlaying ? "Pausar música" : "Reproducir música"}
+        >
+          {musicPlaying ? <Pause size={14} aria-hidden="true" /> : <Music2 size={14} aria-hidden="true" />}
+          <span>{musicPlaying ? "PAUSAR" : "MÚSICA"}</span>
+        </button>
+      )}
       <Envelope
         step={entryStep}
         onOpen={revealInvitation}
         onContinue={continueToDate}
         onEnter={enterInvitation}
+        onStartMusic={startMusic}
       />
       <main
         className={`page ${opened ? "page--open" : ""}`}
@@ -1138,6 +1194,10 @@ function App() {
                 <span>Elegantes</span>
               </div>
             </div>
+            <p className="dress-code-note">
+              <strong>Nota para damas:</strong> Por favor evitar vestido blanco,
+              beige, marfil o tonos similares, reservados para la novia.
+            </p>
           </div>
           <div className="godparents-card">
             <Heart size={18} aria-hidden="true" />

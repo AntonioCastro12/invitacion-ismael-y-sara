@@ -15,7 +15,7 @@ export const invitation = {
     brown: "#28382B",
     burgundy: "#B24A2D",
   },
-  musicUrl: "", // Ruta de un archivo propio, por ejemplo: /audio/cancion.mp3
+  musicUrl: "/audio/amor-del-bueno.mp3", // Reyli Barba - Amor del Bueno
   rsvpPhone: "5214622854397", // Número que compartieron, con código de país y sin espacios.
   rsvpDeadline: "",
   dressCode: "Elegante",

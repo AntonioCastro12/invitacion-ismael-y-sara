@@ -5616,3 +5616,67 @@ img {
 .footer {
   background-position: center 28% !important;
 }
+
+
+/* Floating music control pill (bottom-right) */
+.floating-music-btn {
+  position: fixed;
+  z-index: 20;
+  top: auto;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border: 1px solid #c9a13499;
+  border-radius: 999px;
+  background: #faf6ece6;
+  backdrop-filter: blur(8px);
+  color: var(--rust);
+  font:
+    600 9.5px "DM Sans",
+    sans-serif;
+  letter-spacing: 0.16em;
+  box-shadow: 0 8px 22px #4d3b1f22;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+.gallery-controls > .gallery-autoplay {
+  right: auto;
+  left: 18px;
+  bottom: max(18px, env(safe-area-inset-bottom));
+}
+.floating-music-btn:active {
+  transform: scale(0.96);
+}
+.floating-music-btn.is-playing {
+  border-color: var(--gold);
+  box-shadow:
+    0 8px 22px #4d3b1f24,
+    0 0 14px #d4af3744;
+}
+
+
+/* Polite dress-code note for ladies */
+.dress-code-note {
+  margin: 18px auto 0;
+  padding-top: 14px;
+  max-width: 340px;
+  border-top: 1px solid #d4af3755;
+  color: #6d6153;
+  font:
+    italic 15px/1.45 "Cormorant Garamond",
+    serif;
+}
+.dress-code-note strong {
+  font-style: normal;
+  font-family: "DM Sans", sans-serif;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-right: 4px;
+}
