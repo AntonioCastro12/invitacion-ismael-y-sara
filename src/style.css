@@ -5594,3 +5594,25 @@ img {
 .gallery-photo--bw img {
   filter: grayscale(100%) contrast(1.06) brightness(1.02);
 }
+
+
+/* Use formal serif (Cinzel / Cormorant Garamond) everywhere "Ismael & Sara" appears */
+.welcome-photo-card h1,
+.footer h2 {
+  font-family: "Cinzel", "Cormorant Garamond", serif !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.08em !important;
+  line-height: 1.15 !important;
+}
+.welcome-photo-card h1 {
+  font-size: clamp(30px, 8.2vw, 44px) !important;
+}
+.footer h2 {
+  font-size: clamp(28px, 7.6vw, 38px) !important;
+}
+
+
+/* Lower footer background photo slightly so both faces show cleanly without cutting heads */
+.footer {
+  background-position: center 28% !important;
+}
