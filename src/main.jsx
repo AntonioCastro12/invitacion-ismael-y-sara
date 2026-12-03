@@ -21,6 +21,7 @@ import {
   Moon,
 } from "lucide-react";
 import { invitation } from "./invitation.js";
+import { AdminPanel } from "./AdminPanel.jsx";
 import "./style.css";
 
 const couple = (invitation.displayNames || invitation.names).join(" & ");
@@ -149,7 +150,7 @@ function Envelope({ step, onOpen, onContinue, onEnter }) {
           <span className="date-monogram">{initials}</span>
           <p className="date-invitation">TE ESPERAMOS</p>
           <p className="welcome-date">
-            10 <i>·</i> I <i>·</i> 2027
+            10 <i>·</i> 01 <i>·</i> 2027
           </p>
           <button
             type="button"
@@ -407,7 +408,8 @@ function Gallery({ active }) {
           Nuestra <em>historia</em>
         </h2>
         <p className="intro">
-          Cinco recuerdos, una misma promesa y toda una vida por escribir.
+          Recuerdos que atesoramos, una misma promesa y toda una vida por
+          escribir.
         </p>
       </div>
       <div className="gallery">
@@ -415,9 +417,17 @@ function Gallery({ active }) {
           className={`gallery-photo ${photo.tone === "bw" ? "gallery-photo--bw" : ""}`}
           key={photoIndex}
         >
-          <img src={photo.src} alt={photo.alt} loading="lazy" />
+          <img
+            src={photo.src}
+            alt={photo.alt}
+            loading="lazy"
+            style={
+              photo.position ? { objectPosition: photo.position } : undefined
+            }
+          />
           <span className="photo-counter">
-            0{photoIndex + 1} <i>/ 0{photos.length}</i>
+            {String(photoIndex + 1).padStart(2, "0")}{" "}
+            <i>/ {String(photos.length).padStart(2, "0")}</i>
           </span>
           <span className="photo-stamp" aria-hidden="true">
             S & I
@@ -484,7 +494,7 @@ function mapLinks(details) {
 
 function EventCard({ kind, title, details }) {
   const Icon = kind === "ceremony" ? Heart : Sparkles;
-  const photo = invitation.photos[kind === "ceremony" ? 1 : 3];
+  const photo = details.photo || invitation.photos[kind === "ceremony" ? 1 : 3];
   const links = mapLinks(details);
   return (
     <article className="detail-card">
@@ -493,6 +503,7 @@ function EventCard({ kind, title, details }) {
         src={photo.src}
         alt={photo.alt}
         loading="lazy"
+        style={photo.position ? { objectPosition: photo.position } : undefined}
       />
       <span className="detail-icon">
         <Icon size={18} aria-hidden="true" />
@@ -596,17 +607,44 @@ function GiftTable() {
 }
 
 function useFamilyPass() {
-  const token = new URLSearchParams(window.location.search).get(
-    invitation.passParameter,
-  );
-  const [state, setState] = useState({
-    status: token ? "loading" : "idle",
-    pass: null,
+  const params = new URLSearchParams(window.location.search);
+  const invitedName = (params.get("invitado") || "").trim();
+  const rawPlaces = Number.parseInt(params.get("lugares") || "2", 10);
+  const invitedPlaces =
+    Number.isInteger(rawPlaces) && rawPlaces >= 1 && rawPlaces <= 20
+      ? rawPlaces
+      : 2;
+  const token = params.get(invitation.passParameter);
+
+  const [state, setState] = useState(() => {
+    if (invitedName) {
+      return {
+        status: "found",
+        pass: { name: invitedName, places: invitedPlaces, isExample: false },
+      };
+    }
+    if (token) {
+      return { status: "loading", pass: null };
+    }
+    return {
+      status: "example",
+      pass: { name: "Familia López", places: 2, isExample: true },
+    };
   });
 
   useEffect(() => {
+    if (invitedName) {
+      setState({
+        status: "found",
+        pass: { name: invitedName, places: invitedPlaces, isExample: false },
+      });
+      return undefined;
+    }
     if (!token) {
-      setState({ status: "idle", pass: null });
+      setState({
+        status: "example",
+        pass: { name: "Familia López", places: 2, isExample: true },
+      });
       return undefined;
     }
     const controller = new AbortController();
@@ -618,7 +656,9 @@ function useFamilyPass() {
         if (!response.ok) throw new Error("unavailable");
         return response.json();
       })
-      .then((pass) => setState({ status: "found", pass }))
+      .then((pass) =>
+        setState({ status: "found", pass: { ...pass, isExample: false } }),
+      )
       .catch((error) => {
         if (error.name === "AbortError") return;
         setState({
@@ -627,7 +667,7 @@ function useFamilyPass() {
         });
       });
     return () => controller.abort();
-  }, [token]);
+  }, [invitedName, invitedPlaces, token]);
 
   return state;
 }
@@ -637,18 +677,28 @@ function Rsvp() {
   const [guestName, setGuestName] = useState("");
   const [attending, setAttending] = useState("");
   const [partySize, setPartySize] = useState(1);
+  const [wishes, setWishes] = useState("");
   const [response, setResponse] = useState(null);
-  const maxPlaces = family.pass?.places ?? 1;
+  const isRealPass = family.status === "found" && family.pass;
+  const maxPlaces = isRealPass ? family.pass.places : 10;
   const phone = invitation.rsvpPhone.replace(/\D/g, "");
+
   const whatsappMessage =
     response &&
     [
-      `Hola, somos ${response.familyName || couple}.`,
-      `Confirmo${response.attending ? "" : " que no podré"} asistir a la boda de ${couple}.`,
+      `💌 *Confirmación de boda — ${couple}*`,
+      "",
+      response.familyName
+        ? `Hola *${couple}*, soy *${response.name}* (${response.familyName}).`
+        : `Hola *${couple}*, soy *${response.name}*.`,
       response.attending
-        ? `Nombre: ${response.name}. Asistiremos ${response.partySize} persona(s).`
-        : `Nombre: ${response.name}.`,
-    ].join(" ");
+        ? `✅ *¡Sí asistiremos!* (${response.partySize} ${response.partySize === 1 ? "lugar" : "lugares"}).`
+        : "🤍 Lamentablemente esta vez no podré asistir, pero les acompaño de corazón.",
+      ...(response.wishes
+        ? ["", "✨ *Buenos deseos:*", response.wishes]
+        : []),
+    ].join("\n");
+
   const whatsappUrl =
     phone && response
       ? `https://wa.me/${phone}?text=${encodeURIComponent(whatsappMessage)}`
@@ -658,10 +708,11 @@ function Rsvp() {
     event.preventDefault();
     if (attending)
       setResponse({
-        name: guestName,
+        name: guestName.trim(),
         attending: attending === "yes",
         partySize,
-        familyName: family.pass?.name || "",
+        wishes: wishes.trim(),
+        familyName: isRealPass ? family.pass.name : "",
       });
   };
 
@@ -685,15 +736,26 @@ function Rsvp() {
       {family.status === "loading" && (
         <p className="pass-notice">Estamos comprobando tu pase familiar…</p>
       )}
-      {family.status === "found" && (
-        <div className="family-pass">
-          <UsersRound size={18} />
-          <span>
-            Invitación para <strong>{family.pass.name}</strong>
-          </span>
-          <b>{family.pass.places} lugares</b>
-        </div>
-      )}
+      {(family.status === "found" || family.status === "example") &&
+        family.pass && (
+          <div
+            className={`family-pass ${family.pass.isExample ? "family-pass--example" : ""}`}
+          >
+            {family.pass.isExample && (
+              <span className="family-pass-badge">
+                EJEMPLO DE INVITACIÓN PERSONALIZADA
+              </span>
+            )}
+            <UsersRound size={18} aria-hidden="true" />
+            <span>
+              Invitación para <strong>{family.pass.name}</strong>
+            </span>
+            <b>
+              {family.pass.places}{" "}
+              {family.pass.places === 1 ? "lugar reservado" : "lugares reservados"}
+            </b>
+          </div>
+        )}
       {family.status === "not-found" && (
         <p className="pass-notice pass-notice--error">
           No encontramos este pase. Revisa el enlace o contacta a los novios.
@@ -710,6 +772,12 @@ function Rsvp() {
         <div className="success" role="status">
           <Check size={19} aria-hidden="true" />
           <span>¡Gracias por responder, {response.name}!</span>
+          <div className="rsvp-preview" aria-label="Vista previa del mensaje">
+            <span className="rsvp-preview-label">
+              MENSAJE PARA LOS NOVIOS
+            </span>
+            <pre>{whatsappMessage}</pre>
+          </div>
           {whatsappUrl ? (
             <a
               className="submit-button"
@@ -717,7 +785,7 @@ function Rsvp() {
               target="_blank"
               rel="noreferrer"
             >
-              CONTINUAR EN WHATSAPP <ArrowRight size={15} />
+              ENVIAR CONFIRMACIÓN POR WHATSAPP <ArrowRight size={15} />
             </a>
           ) : (
             <small>
@@ -725,6 +793,13 @@ function Rsvp() {
               enviar tu respuesta.
             </small>
           )}
+          <button
+            type="button"
+            className="rsvp-edit-btn"
+            onClick={() => setResponse(null)}
+          >
+            Editar mi respuesta
+          </button>
           <small>WhatsApp se abrirá solo cuando pulses el botón.</small>
         </div>
       ) : (
@@ -738,7 +813,11 @@ function Rsvp() {
               required
               value={guestName}
               onChange={(event) => setGuestName(event.target.value)}
-              placeholder="¿Cómo te llamas?"
+              placeholder={
+                isRealPass
+                  ? `Ej. ${family.pass.name}`
+                  : "¿Cómo te llamas?"
+              }
             />
             <label htmlFor="answer">¿Podrás venir?</label>
             <select
@@ -754,10 +833,12 @@ function Rsvp() {
               <option value="yes">¡Sí, ahí estaré!</option>
               <option value="no">Esta vez no podré</option>
             </select>
-            {family.pass && attending === "yes" && (
+            {attending === "yes" && (
               <>
                 <label htmlFor="party-size">
-                  Personas que asistirán (máximo {maxPlaces})
+                  {isRealPass
+                    ? `Personas que asistirán (máximo ${maxPlaces})`
+                    : "Personas que asistirán"}
                 </label>
                 <select
                   id="party-size"
@@ -766,12 +847,24 @@ function Rsvp() {
                 >
                   {Array.from({ length: maxPlaces }, (_, index) => (
                     <option key={index + 1} value={index + 1}>
-                      {index + 1}
+                      {index + 1} {index === 0 ? "persona" : "personas"}
                     </option>
                   ))}
                 </select>
               </>
             )}
+            <label htmlFor="wishes">
+              Buenos deseos para los novios (opcional)
+            </label>
+            <textarea
+              id="wishes"
+              name="wishes"
+              rows={3}
+              maxLength={320}
+              value={wishes}
+              onChange={(event) => setWishes(event.target.value)}
+              placeholder="Ej. ¡Muchas felicidades! Les deseamos una vida llena de amor y bendiciones."
+            />
             <button className="submit-button" type="submit">
               PREPARAR CONFIRMACIÓN <ArrowRight size={15} aria-hidden="true" />
             </button>
@@ -785,26 +878,49 @@ function Rsvp() {
   );
 }
 
+function isAdminRoute() {
+  const params = new URLSearchParams(window.location.search);
+  const adminParam = params.get("admin");
+  return (
+    adminParam === "1" ||
+    adminParam === "true" ||
+    window.location.hash.toLowerCase() === "#admin"
+  );
+}
+
 function App() {
+  const [adminMode, setAdminMode] = useState(isAdminRoute);
   const [entryStep, setEntryStep] = useState(0);
   const glintsRef = useRef(null);
   const opened = entryStep === 3;
-  useReveal(opened);
+  useReveal(opened && !adminMode);
 
   useEffect(() => {
-    document.title = `${couple} · Invitación de boda`;
+    const syncRoute = () => setAdminMode(isAdminRoute());
+    window.addEventListener("hashchange", syncRoute);
+    window.addEventListener("popstate", syncRoute);
+    return () => {
+      window.removeEventListener("hashchange", syncRoute);
+      window.removeEventListener("popstate", syncRoute);
+    };
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = opened ? "" : "hidden";
+    document.title = adminMode
+      ? `Panel de novios · ${couple}`
+      : `${couple} · Invitación de boda`;
+  }, [adminMode]);
+
+  useEffect(() => {
+    document.body.style.overflow = adminMode || opened ? "" : "hidden";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [opened]);
+  }, [adminMode, opened]);
 
   useEffect(() => {
     const layer = glintsRef.current;
-    if (!opened || !layer) return undefined;
+    if (adminMode || !opened || !layer) return undefined;
     let pauseTimer;
     const handleScroll = () => {
       layer.classList.add("is-scroll-active");
@@ -820,13 +936,20 @@ function App() {
       window.clearTimeout(pauseTimer);
       layer.classList.remove("is-scroll-active");
     };
-  }, [opened]);
+  }, [adminMode, opened]);
 
   const revealInvitation = () => setEntryStep(1);
   const continueToDate = () => setEntryStep(2);
   const enterInvitation = () => {
     document.body.style.overflow = "";
     setEntryStep(3);
+  };
+  const exitAdmin = () => {
+    const url = new URL(window.location.href);
+    url.searchParams.delete("admin");
+    url.hash = "";
+    window.history.replaceState({}, "", url.toString());
+    setAdminMode(false);
   };
   const theme = {
     "--paper": invitation.colors.paper,
@@ -839,6 +962,15 @@ function App() {
     "--brown": invitation.colors.brown,
     "--burgundy": invitation.colors.burgundy,
   };
+
+  if (adminMode) {
+    return (
+      <div className="app-shell" style={theme}>
+        <div className="grain" aria-hidden="true" />
+        <AdminPanel onBack={exitAdmin} />
+      </div>
+    );
+  }
 
   return (
     <div className="app-shell" style={theme}>
@@ -880,9 +1012,71 @@ function App() {
               details={invitation.reception}
             />
           </div>
-          <p className="dress-note">
-            <span>VESTIMENTA</span> {invitation.dressCode}
-          </p>
+          <div className="dress-code-card" aria-label="Código de vestimenta">
+            <p className="eyebrow">CÓDIGO DE VESTIMENTA</p>
+            <h3>{invitation.dressCode}</h3>
+            <div className="dress-code-figures">
+              <div className="dress-figure">
+                <svg
+                  className="dress-figure-icon"
+                  viewBox="0 0 64 80"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <circle cx="32" cy="12" r="7" stroke="currentColor" strokeWidth="1.8" />
+                  <path
+                    d="M21 25C21 22.8 22.8 21 25 21H39C41.2 21 43 22.8 43 25L47 48H41L39 34V73H33.5V52H30.5V73H25V34L23 48H17L21 25Z"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M27 21L32 34L37 21"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M28.5 23.5L32 25.5L35.5 23.5V27L32 25.5L28.5 27V23.5Z"
+                    fill="var(--rust)"
+                  />
+                </svg>
+                <strong>Caballeros</strong>
+                <span>formal</span>
+              </div>
+              <span className="dress-figure-divider" aria-hidden="true" />
+              <div className="dress-figure">
+                <svg
+                  className="dress-figure-icon"
+                  viewBox="0 0 64 80"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <circle cx="32" cy="12" r="7" stroke="currentColor" strokeWidth="1.8" />
+                  <path
+                    d="M25 23C25 21.5 26.5 21 28 21L32 25L36 21C37.5 21 39 21.5 39 23L37 36L48 73H16L27 36L25 23Z"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M26.5 36H37.5"
+                    stroke="var(--gold)"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M32 38L30 73M32 38L36 73"
+                    stroke="currentColor"
+                    strokeOpacity="0.28"
+                    strokeWidth="1.2"
+                  />
+                </svg>
+                <strong>Damas</strong>
+                <span>Elegantes</span>
+              </div>
+            </div>
+          </div>
           <div className="godparents-card">
             <Heart size={18} aria-hidden="true" />
             <p className="eyebrow">CON LA BENDICIÓN DE</p>
@@ -911,6 +1105,9 @@ function App() {
             <CalendarDays size={13} aria-hidden="true" /> {invitation.shortDate}
           </span>
           <small>HECHO CON AMOR, PARA COMPARTIRLO CONTIGO</small>
+          <a className="footer-admin-link" href="#admin">
+            Panel de novios
+          </a>
         </footer>
       </main>
     </div>

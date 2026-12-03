@@ -18,7 +18,7 @@ export const invitation = {
   musicUrl: "", // Ruta de un archivo propio, por ejemplo: /audio/cancion.mp3
   rsvpPhone: "5214622854397", // Número que compartieron, con código de país y sin espacios.
   rsvpDeadline: "",
-  dressCode: "Vestimenta por confirmar",
+  dressCode: "Elegante",
   godparents: ["Juan Vargas Camacho", "Beatriz Aguilera Rosales"],
   coverPhoto: {
     src: "/images/sara-ismael-principal.png",
@@ -30,6 +30,11 @@ export const invitation = {
     address: "Calle Francisco I. Madero s/n, Pueblo Nuevo, Guanajuato",
     mapsUrl: "",
     wazeUrl: "",
+    photo: {
+      src: "/images/templo-ceremonia.jpg",
+      alt: "Fachada del Templo Nuevo Nuestra Señora de La Paz",
+      position: "center 45%",
+    },
   },
   reception: {
     time: "2:30 p. m.",
@@ -37,6 +42,11 @@ export const invitation = {
     address: "Calle Aquiles Serdán 202, Pueblo Nuevo, Guanajuato",
     mapsUrl: "",
     wazeUrl: "",
+    photo: {
+      src: "/images/salon-recepcion.jpg",
+      alt: "Fachada del Salón Aurora",
+      position: "center center",
+    },
   },
   itinerary: [
     {
@@ -77,35 +87,88 @@ export const invitation = {
   ],
   giftTable: {
     message:
-      "Su compañía es nuestro mejor regalo. Pronto compartiremos más detalles.",
+      "El mejor obsequio es compartir este día tan especial con ustedes. Si gustan hacernos un regalo, será recibido con mucha ilusión y agradecimiento.",
     links: [], // { label: "Mesa de regalos", url: "https://..." }
   },
   passParameter: "pase", // La lista de familias se valida en Netlify Functions.
   photos: [
     {
-      src: "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1400&q=85",
-      alt: "Una pareja celebra su historia juntos en blanco y negro",
-      tone: "bw",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=85",
-      alt: "Un momento especial durante una boda, a color",
+      src: "/images/galeria/galeria-01.jpg",
+      alt: "Ismael y Sara en retrato cercano con su anillo de compromiso",
       tone: "color",
+      position: "center 22%",
     },
     {
-      src: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=85",
-      alt: "Una pareja comparte un día inolvidable en blanco y negro",
-      tone: "bw",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=1400&q=85",
-      alt: "Una celebración de amor al aire libre, a color",
+      src: "/images/galeria/galeria-02.jpg",
+      alt: "Sara e Ismael mejilla con mejilla sonriendo",
       tone: "color",
+      position: "center 25%",
     },
     {
-      src: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=85",
-      alt: "Un instante de una celebración de boda en blanco y negro",
-      tone: "bw",
+      src: "/images/galeria/galeria-03.jpg",
+      alt: "Ismael con traje negro de gala junto a arreglos florales",
+      tone: "color",
+      position: "center 12%",
+    },
+    {
+      src: "/images/galeria/galeria-04.jpg",
+      alt: "Sara con vestido de novia y ramo de rosas blancas",
+      tone: "color",
+      position: "center 12%",
+    },
+    {
+      src: "/images/galeria/galeria-05.jpg",
+      alt: "Retrato de Ismael con traje negro y boutonnière de rosa blanca",
+      tone: "color",
+      position: "center 18%",
+    },
+    {
+      src: "/images/galeria/galeria-06.jpg",
+      alt: "Retrato de Sara con tiara, velo y ramo de rosas",
+      tone: "color",
+      position: "center 18%",
+    },
+    {
+      src: "/images/galeria/galeria-07.jpg",
+      alt: "Manos de Sara e Ismael mostrando sus anillos sobre el ramo",
+      tone: "color",
+      position: "center center",
+    },
+    {
+      src: "/images/galeria/galeria-08.jpg",
+      alt: "Sara e Ismael abrazados bajo un arco de flores blancas",
+      tone: "color",
+      position: "center 20%",
+    },
+    {
+      src: "/images/galeria/galeria-09.jpg",
+      alt: "Sara e Ismael de cuerpo completo bajo arco floral al atardecer",
+      tone: "color",
+      position: "center 16%",
+    },
+    {
+      src: "/images/galeria/galeria-10.jpg",
+      alt: "Retrato de Sara e Ismael con ramo de rosas blancas",
+      tone: "color",
+      position: "center 20%",
+    },
+    {
+      src: "/images/galeria/galeria-11.jpg",
+      alt: "Sara e Ismael paseando juntos en una calle empedrada",
+      tone: "color",
+      position: "center 16%",
+    },
+    {
+      src: "/images/galeria/galeria-12.jpg",
+      alt: "Sara e Ismael en elegante retrato de boda con ramo blanco",
+      tone: "color",
+      position: "center 16%",
+    },
+    {
+      src: "/images/galeria/galeria-13.jpg",
+      alt: "Detalle de retrato de Ismael con esmoquin y moño negro",
+      tone: "color",
+      position: "center 20%",
     },
   ],
 };
