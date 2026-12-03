@@ -16,7 +16,7 @@ export const invitation = {
     burgundy: "#B24A2D",
   },
   musicUrl: "/audio/amor-del-bueno.mp3", // Reyli Barba - Amor del Bueno
-  rsvpPhone: "5214622854397", // Número que compartieron, con código de país y sin espacios.
+  rsvpPhone: "5214622868659", // Número que compartieron, con código de país y sin espacios.
   rsvpDeadline: "",
   dressCode: "Elegante",
   godparents: ["Juan Vargas Camacho", "Beatriz Aguilera Rosales"],
