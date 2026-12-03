@@ -95,7 +95,7 @@ export const invitation = {
     {
       src: "/images/galeria/galeria-01.jpg",
       alt: "Ismael y Sara en retrato cercano con su anillo de compromiso",
-      tone: "color",
+      tone: "bw",
       position: "center 22%",
     },
     {
@@ -107,7 +107,7 @@ export const invitation = {
     {
       src: "/images/galeria/galeria-03.jpg",
       alt: "Ismael con traje negro de gala junto a arreglos florales",
-      tone: "color",
+      tone: "bw",
       position: "center 12%",
     },
     {
@@ -119,7 +119,7 @@ export const invitation = {
     {
       src: "/images/galeria/galeria-05.jpg",
       alt: "Retrato de Ismael con traje negro y boutonnière de rosa blanca",
-      tone: "color",
+      tone: "bw",
       position: "center 18%",
     },
     {
@@ -131,7 +131,7 @@ export const invitation = {
     {
       src: "/images/galeria/galeria-07.jpg",
       alt: "Manos de Sara e Ismael mostrando sus anillos sobre el ramo",
-      tone: "color",
+      tone: "bw",
       position: "center center",
     },
     {
@@ -149,7 +149,7 @@ export const invitation = {
     {
       src: "/images/galeria/galeria-10.jpg",
       alt: "Retrato de Sara e Ismael con ramo de rosas blancas",
-      tone: "color",
+      tone: "bw",
       position: "center 20%",
     },
     {
@@ -161,13 +161,13 @@ export const invitation = {
     {
       src: "/images/galeria/galeria-12.jpg",
       alt: "Sara e Ismael en elegante retrato de boda con ramo blanco",
-      tone: "color",
+      tone: "bw",
       position: "center 16%",
     },
     {
       src: "/images/galeria/galeria-13.jpg",
       alt: "Detalle de retrato de Ismael con esmoquin y moño negro",
-      tone: "color",
+      tone: "bw",
       position: "center 20%",
     },
   ],

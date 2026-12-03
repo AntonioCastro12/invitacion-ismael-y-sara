@@ -5543,3 +5543,54 @@ img {
   font-size: clamp(48px, 13vw, 68px);
   margin: 0 0 8px;
 }
+
+
+/* Serif typography across the first three opening screens + editorial B&W finish */
+.dove-couple-title,
+.welcome-couple-title,
+.date-couple-title {
+  font-family: "Cinzel", "Cormorant Garamond", serif !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.08em !important;
+  line-height: 1.15 !important;
+}
+.dove-couple-title {
+  font-size: clamp(28px, 7.6vw, 40px) !important;
+}
+.welcome-couple-title {
+  font-size: clamp(30px, 8vw, 42px) !important;
+  margin: 0 0 clamp(22px, 4vh, 32px) !important;
+}
+.date-couple-title {
+  font-size: clamp(30px, 8vw, 42px) !important;
+  margin: 0 0 12px !important;
+}
+.welcome-card h2 {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 500 !important;
+  font-size: clamp(28px, 7.8vw, 38px) !important;
+  line-height: 1.24 !important;
+  color: var(--brown) !important;
+}
+.dove-kicker,
+.dove-hint-btn,
+.welcome-continue,
+.date-invitation,
+.welcome-enter {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.2em !important;
+}
+.dove-kicker,
+.date-invitation {
+  font-size: clamp(12px, 3.2vw, 14px) !important;
+}
+.dove-hint-btn,
+.welcome-continue,
+.welcome-enter {
+  font-size: 12px !important;
+}
+.gallery-photo--bw img {
+  filter: grayscale(100%) contrast(1.06) brightness(1.02);
+}
