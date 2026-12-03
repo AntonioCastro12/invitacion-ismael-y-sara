@@ -85,37 +85,90 @@ function useReveal(active) {
 }
 
 function Envelope({ step, onOpen, onContinue, onEnter }) {
+  const [playing, setPlaying] = useState(false);
+  const videoRef = useRef(null);
+  const openedRef = useRef(false);
+
   if (step >= 3) return null;
+
+  const finishOpening = () => {
+    if (openedRef.current) return;
+    openedRef.current = true;
+    onOpen();
+  };
+
+  const handleDoveClick = () => {
+    if (playing) {
+      finishOpening();
+      return;
+    }
+    setPlaying(true);
+    const video = videoRef.current;
+    if (!video) {
+      finishOpening();
+      return;
+    }
+    video.currentTime = 0;
+    video.playbackRate = 1.15;
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(() => {
+        window.setTimeout(finishOpening, 600);
+      });
+    }
+  };
+
   return (
     <div
       className={`opening-sequence opening-sequence--${step}`}
       aria-hidden={step > 2}
     >
-      <section className="envelope-screen" aria-label="Sobre de invitación">
-        <div className="envelope-frame">
-          <img
-            className="envelope-artwork"
-            src="/images/sobre-ismael-sara-marfil.png"
-            alt=""
-            draggable="false"
-          />
-          <img
-            className="envelope-seal-zoom"
-            src="/images/sello-ismael-sara-borgona.png"
-            alt=""
-            draggable="false"
-          />
-          <div className="envelope-outline" />
-          <div className="envelope-red-panel" />
-          <button
-            type="button"
-            className="seal-trigger"
-            onClick={onOpen}
-            aria-label="Toca el sello para abrir"
-          >
-            <span className="wax-seal" aria-hidden="true" />
-          </button>
-          <p className="envelope-hint">TOCA EL SELLO PARA ABRIR</p>
+      <section
+        className={`envelope-screen dove-opening ${playing ? "dove-opening--playing" : ""}`}
+        aria-label="Portada de invitación"
+        onClick={handleDoveClick}
+      >
+        <div className="dove-stage">
+          <div className="dove-video-backdrop" aria-hidden="true">
+            <video
+              ref={videoRef}
+              className="dove-video"
+              src="/video/paloma-apertura.mp4"
+              poster="/images/paloma-poster.jpg"
+              muted
+              playsInline
+              preload="auto"
+              onEnded={finishOpening}
+            />
+            <span className="dove-video-sheen" aria-hidden="true" />
+          </div>
+
+          <div className="dove-gold-sparkles" aria-hidden="true">
+            {Array.from({ length: 14 }, (_, index) => (
+              <span key={index} />
+            ))}
+          </div>
+
+          <div className="dove-frame-border" aria-hidden="true" />
+
+          <header className="dove-top-copy">
+            <p className="dove-kicker">NUESTRA BODA</p>
+            <span className="dove-monogram">{initials}</span>
+          </header>
+
+          <footer className="dove-bottom-copy">
+            <button
+              type="button"
+              className="dove-hint-btn"
+              onClick={(event) => {
+                event.stopPropagation();
+                handleDoveClick();
+              }}
+            >
+              {playing ? "CONTINUAR →" : "TOCA LA PALOMA PARA ABRIR"}
+            </button>
+            <p className="dove-names">{couple}</p>
+          </footer>
         </div>
       </section>
       <section
