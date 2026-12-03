@@ -7,10 +7,10 @@ export const invitation = {
   shortDate: "10 · I · 2027",
   eventDurationHours: 9,
   colors: {
-    paper: "#F6F1E7",
+    paper: "#F2ECE0",
     rust: "#B24A2D",
-    gold: "#D4AF37",
-    champagne: "#F6F1E7",
+    gold: "#C9A134",
+    champagne: "#EAE2D2",
     sage: "#6B7F6A",
     brown: "#28382B",
     burgundy: "#B24A2D",
@@ -21,7 +21,7 @@ export const invitation = {
   dressCode: "Elegante",
   godparents: ["Juan Vargas Camacho", "Beatriz Aguilera Rosales"],
   coverPhoto: {
-    src: "/images/sara-ismael-principal.png",
+    src: "/images/sara-ismael-principal.jpg",
     alt: "Sara e Ismael, fotografía de su boda",
   },
   ceremony: {

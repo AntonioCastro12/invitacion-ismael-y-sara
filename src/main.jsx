@@ -26,13 +26,24 @@ import "./style.css";
 
 const couple = (invitation.displayNames || invitation.names).join(" & ");
 const eventTitle = `Boda de ${couple}`;
-const initials = (invitation.displayNames || invitation.names)
-  .map((name) => name[0])
-  .join(" & ");
+const initialParts = (invitation.displayNames || invitation.names).map(
+  (name) => name[0],
+);
+const initials = initialParts.join(" & ");
 const fullNames = (invitation.displayNames || invitation.names).map(
   (name) =>
     invitation.names.find((fullName) => fullName.startsWith(name)) || name,
 );
+
+function Monogram({ className }) {
+  return (
+    <span className={className} aria-label={initials}>
+      {initialParts[0]}
+      <em className="monogram-amp">&amp;</em>
+      {initialParts[1]}
+    </span>
+  );
+}
 
 function useCountdown(dateISO) {
   const [remaining, setRemaining] = useState(null);
@@ -153,7 +164,7 @@ function Envelope({ step, onOpen, onContinue, onEnter }) {
 
           <header className="dove-top-copy">
             <p className="dove-kicker">NUESTRA BODA</p>
-            <span className="dove-monogram">{initials}</span>
+            <h1 className="dove-couple-title">{couple}</h1>
           </header>
 
           <footer className="dove-bottom-copy">
@@ -167,7 +178,6 @@ function Envelope({ step, onOpen, onContinue, onEnter }) {
             >
               {playing ? "CONTINUAR →" : "TOCA LA PALOMA PARA ABRIR"}
             </button>
-            <p className="dove-names">{couple}</p>
           </footer>
         </div>
       </section>
@@ -176,9 +186,8 @@ function Envelope({ step, onOpen, onContinue, onEnter }) {
         aria-label="Mensaje de bienvenida"
       >
         <div className="welcome-card">
-          <span className="welcome-monogram">{initials}</span>
+          <span className="welcome-couple-title">{couple}</span>
           <h2>Tenemos algo especial que contarte…</h2>
-          <p className="welcome-names">{couple}</p>
           <span className="welcome-rule" />
           <button
             type="button"
@@ -200,7 +209,7 @@ function Envelope({ step, onOpen, onContinue, onEnter }) {
         onClick={onEnter}
       >
         <div className="welcome-date-card">
-          <span className="date-monogram">{initials}</span>
+          <span className="date-couple-title">{couple}</span>
           <p className="date-invitation">TE ESPERAMOS</p>
           <p className="welcome-date">
             10 <i>·</i> 01 <i>·</i> 2027
@@ -1149,7 +1158,6 @@ function App() {
           className="footer"
           style={{ "--footer-image": `url(${invitation.coverPhoto.src})` }}
         >
-          <span className="footer-monogram">{initials}</span>
           <p>Con amor</p>
           <h2>{couple}</h2>
           <p className="footer-full-names">{fullNames.join(" · ")}</p>

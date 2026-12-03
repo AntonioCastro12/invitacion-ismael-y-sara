@@ -4975,3 +4975,571 @@ img {
     animation: none !important;
   }
 }
+
+
+/* Unified serif I & S monogram (replaces Great Vibes so I never reads as J/Jes) */
+.dove-monogram,
+.welcome-monogram,
+.date-monogram,
+.footer-monogram {
+  font-family: "Cormorant Garamond", serif !important;
+  font-weight: 500;
+  font-style: normal;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+.dove-monogram {
+  font-size: clamp(46px, 12vw, 64px);
+}
+.welcome-monogram {
+  font-size: clamp(56px, 14vw, 76px);
+}
+.date-monogram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 0;
+  font-size: clamp(36px, 9.5vw, 46px);
+  border: 1.5px solid #c9a13499;
+  outline: 1px solid #d4af3755;
+  outline-offset: -6px;
+  background: radial-gradient(circle, #faf6ec 0%, #f1eadb 100%);
+  box-shadow: 0 8px 24px #c9a13422;
+}
+.footer-monogram {
+  display: inline-block;
+  font-size: 36px;
+}
+.monogram-amp {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.84em;
+  color: var(--gold);
+  padding: 0 0.14em;
+}
+
+/* Harmonize full invitation with the warm parchment-beige & gold dove cover */
+.opening-sequence .welcome-screen {
+  background: radial-gradient(
+    ellipse at 50% 46%,
+    #ede7d9 0%,
+    #e2d8c3 58%,
+    #d2c2a1 100%
+  );
+}
+.welcome-card,
+.welcome-date-card {
+  border: 1px solid #c9a13499;
+  outline: 1px solid #d4af375e;
+  outline-offset: -11px;
+  background: radial-gradient(
+    ellipse at 50% 44%,
+    #f6f1e6 0%,
+    #eee7d8 72%,
+    #e5dcc8 100%
+  );
+  box-shadow:
+    0 24px 64px #4d3b1f26,
+    inset 0 0 48px #d4af371c;
+}
+.paper-fold--left {
+  background: #ebe4d4b0;
+}
+.paper-fold--right {
+  background: #d4af373a;
+}
+.page {
+  background: #f2ece0;
+  border-left: 1px solid #d4af3745;
+  border-right: 1px solid #d4af3745;
+}
+.countdown {
+  color: var(--brown);
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    #f5f0e5 0%,
+    #eae2d0 100%
+  );
+  border-top: 1px solid #c9a13470;
+  border-bottom: 1px solid #c9a13470;
+}
+.countdown .eyebrow {
+  color: var(--rust);
+}
+.countdown h2 {
+  color: var(--brown);
+}
+.count-unit {
+  border: 1px solid #c9a1347a;
+  background: #faf6ec;
+  box-shadow: 0 6px 18px #4d3b1f10;
+}
+.count-unit strong {
+  color: var(--rust);
+}
+.count-unit span {
+  color: #776958;
+}
+.story,
+.details,
+.save-date,
+.gifts,
+.rsvp {
+  background: #f2ece0;
+}
+.itinerary {
+  background: linear-gradient(180deg, #ebe4d4 0%, #f4efe3 52%, #ebe4d4 100%);
+  border-top: 1px solid #d4af3748;
+  border-bottom: 1px solid #d4af3748;
+}
+.detail-card,
+.godparents-card,
+.dress-code-card {
+  border: 1px solid #c9a13485;
+  outline: 1px solid #d4af373d;
+  outline-offset: -7px;
+  background: linear-gradient(160deg, #faf6ec 0%, #eee6d6 100%);
+  box-shadow: 0 14px 32px #4d3b1f14;
+}
+.gallery-photo {
+  border: 1px solid #c9a13490;
+  box-shadow: 0 18px 42px #4d3b1f1c;
+  background: #e9e2d2;
+}
+.timeline li {
+  border-color: #c9a13470;
+  background: #faf6ec99;
+}
+.footer {
+  border-top: 1px solid #c9a13470;
+  background-image: linear-gradient(#f2ece0d9, #e8dfd0f0), var(--footer-image);
+}
+
+
+/* Formal engraved typography (Cinzel + Cormorant Garamond) & rich luxury animations */
+.dove-monogram,
+.welcome-monogram,
+.date-monogram,
+.footer-monogram {
+  font-family: "Cinzel", "Cormorant Garamond", serif !important;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  background: linear-gradient(
+    110deg,
+    var(--rust) 0%,
+    var(--rust) 38%,
+    #d4a64a 50%,
+    var(--rust) 62%,
+    var(--rust) 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: monogram-foil-shimmer 5.5s ease-in-out infinite;
+}
+.monogram-amp {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 0.92em;
+  color: var(--gold);
+  -webkit-text-fill-color: var(--gold);
+  padding: 0 0.14em;
+}
+.welcome-photo-card h1,
+.footer h2 {
+  font-family: "Cinzel", "Cormorant Garamond", serif !important;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.16;
+}
+.welcome-photo-card h1 {
+  font-size: clamp(32px, 8.8vw, 48px) !important;
+}
+.footer h2 {
+  font-size: clamp(26px, 7vw, 34px) !important;
+}
+.countdown h2,
+.section-heading h2,
+.details h2,
+.itinerary h2,
+.save-date h2,
+.gifts h2,
+.rsvp h2,
+.dress-code-card h3,
+.godparents-card h3 {
+  font-family: "Cinzel", "Cormorant Garamond", serif;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+.section-heading h2 em {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.welcome-card h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.welcome-date-screen .welcome-date {
+  font-family: "Cinzel", "Cormorant Garamond", serif;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+/* Continuous gentle ambient golden glints across the invitation */
+.golden-glints span {
+  opacity: 0.28;
+  animation: golden-glint-ambient 6.5s ease-in-out infinite;
+}
+.golden-glints.is-scroll-active span {
+  animation: golden-glint-fall 1.8s ease-in-out infinite;
+}
+
+/* Staggered countdown unit entrance + gentle float */
+.countdown.is-visible .count-unit {
+  animation: card-rise-soft 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.countdown.is-visible .count-unit:nth-child(1) {
+  animation-delay: 0.08s;
+}
+.countdown.is-visible .count-unit:nth-child(2) {
+  animation-delay: 0.18s;
+}
+.countdown.is-visible .count-unit:nth-child(3) {
+  animation-delay: 0.28s;
+}
+.countdown.is-visible .count-unit:nth-child(4) {
+  animation-delay: 0.38s;
+}
+.count-unit strong {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+/* Slow cinematic Ken Burns zoom on gallery photos */
+.gallery-photo img {
+  animation:
+    gallery-photo-arrive 0.9s cubic-bezier(0.2, 0.75, 0.25, 1) both,
+    gallery-ken-burns 12s ease-in-out infinite alternate;
+}
+
+/* Dress code & godparents animations */
+.details.is-visible .dress-code-card {
+  animation: card-rise-soft 0.85s 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.details.is-visible .dress-figure:first-child {
+  animation: figure-slide-left 0.85s 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.details.is-visible .dress-figure:last-child {
+  animation: figure-slide-right 0.85s 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.details.is-visible .godparents-card {
+  animation: card-rise-soft 0.85s 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.detail-icon,
+.save-date-icon,
+.rsvp-heart {
+  animation: icon-gentle-float 3.6s ease-in-out infinite;
+}
+
+/* Subtle gold light sweep across primary buttons */
+.welcome-continue,
+.welcome-enter,
+.submit-button,
+.welcome-photo-cta {
+  position: relative;
+  overflow: hidden;
+}
+.welcome-continue::after,
+.welcome-enter::after,
+.submit-button::after,
+.welcome-photo-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 24%,
+    #fff7dc40 48%,
+    transparent 70%
+  );
+  transform: translateX(-130%);
+  animation: button-gold-sweep 4.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Floral divider subtle bloom */
+.itinerary.is-visible .floral-divider {
+  animation: divider-bloom 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* RSVP & Gift section staggered reveals */
+.rsvp.is-visible .family-pass {
+  animation: card-rise-soft 0.75s 0.12s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.rsvp.is-visible .rsvp-form {
+  animation: card-rise-soft 0.8s 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes monogram-foil-shimmer {
+  0%,
+  100% {
+    background-position: 100% 50%;
+  }
+  50% {
+    background-position: 0% 50%;
+  }
+}
+@keyframes golden-glint-ambient {
+  0%,
+  100% {
+    opacity: 0.14;
+    transform: translateY(0) scale(0.8);
+  }
+  50% {
+    opacity: 0.56;
+    transform: translateY(-12px) scale(1.2);
+  }
+}
+@keyframes card-rise-soft {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes gallery-ken-burns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+@keyframes figure-slide-left {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes figure-slide-right {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes icon-gentle-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+@keyframes button-gold-sweep {
+  0%,
+  65% {
+    transform: translateX(-130%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
+}
+@keyframes divider-bloom {
+  from {
+    opacity: 0;
+    transform: scaleX(0.65);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dove-monogram,
+  .welcome-monogram,
+  .date-monogram,
+  .footer-monogram,
+  .golden-glints span,
+  .countdown.is-visible .count-unit,
+  .gallery-photo img,
+  .details.is-visible .dress-code-card,
+  .details.is-visible .dress-figure,
+  .details.is-visible .godparents-card,
+  .detail-icon,
+  .save-date-icon,
+  .rsvp-heart,
+  .welcome-continue::after,
+  .welcome-enter::after,
+  .submit-button::after,
+  .welcome-photo-cta::after,
+  .itinerary.is-visible .floral-divider,
+  .rsvp.is-visible .family-pass,
+  .rsvp.is-visible .rsvp-form {
+    animation: none !important;
+  }
+}
+
+
+
+
+/* Luxury handwritten signature script (WindSong) for I & S initials */
+.dove-monogram,
+.welcome-monogram,
+.date-monogram,
+.footer-monogram {
+  font-family: "WindSong", "Allura", cursive !important;
+  font-weight: 500 !important;
+  font-style: normal !important;
+  letter-spacing: 0.04em !important;
+  background: linear-gradient(
+    110deg,
+    #8f6b1c 0%,
+    #a88228 38%,
+    #dfbd5d 50%,
+    #a88228 62%,
+    #8f6b1c 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.dove-monogram {
+  font-size: clamp(54px, 14vw, 76px) !important;
+}
+.welcome-monogram {
+  font-size: clamp(62px, 16vw, 86px) !important;
+}
+.date-monogram {
+  font-size: clamp(38px, 10vw, 50px) !important;
+}
+.footer-monogram {
+  font-size: 44px !important;
+}
+.monogram-amp {
+  font-family: "WindSong", cursive !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  font-size: 0.78em;
+  padding: 0 0.1em;
+}
+.welcome-photo-card h1,
+.footer h2 {
+  font-family: "Allura", "Cormorant Garamond", cursive !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.02em !important;
+  line-height: 1.05 !important;
+}
+.welcome-photo-card h1 {
+  font-size: clamp(54px, 14vw, 78px) !important;
+  color: #f3d98c;
+  text-shadow: 0 3px 18px #1f160a88;
+}
+.footer h2 {
+  font-size: clamp(46px, 12vw, 62px) !important;
+  color: #9e7a24;
+}
+.countdown h2,
+.section-heading h2,
+.details h2,
+.itinerary h2,
+.save-date h2,
+.gifts h2,
+.rsvp h2,
+.dress-code-card h3,
+.godparents-card h3 {
+  font-family: "Allura", "Cormorant Garamond", cursive !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.01em !important;
+  line-height: 1.08 !important;
+  color: #9e7a24;
+}
+.countdown h2,
+.section-heading h2,
+.details h2,
+.itinerary h2,
+.save-date h2,
+.gifts h2,
+.rsvp h2 {
+  font-size: clamp(46px, 11.5vw, 60px) !important;
+}
+.dress-code-card h3,
+.godparents-card h3 {
+  font-size: clamp(38px, 9.5vw, 48px) !important;
+}
+.section-heading h2 em {
+  font-family: "Allura", cursive !important;
+  font-style: normal !important;
+  color: var(--rust);
+}
+.welcome-card h2 {
+  font-family: "Allura", "Cormorant Garamond", cursive !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  font-size: clamp(38px, 10vw, 50px) !important;
+  line-height: 1.12 !important;
+  color: #9e7a24;
+}
+.dove-names {
+  font-family: "Allura", "Cormorant Garamond", cursive !important;
+  font-style: normal !important;
+  font-size: clamp(30px, 8vw, 38px) !important;
+  color: #8f6d1f;
+}
+
+
+/* Calligraphic "Ismael & Sara" titles replacing I & S monograms */
+.dove-couple-title,
+.welcome-couple-title,
+.date-couple-title {
+  display: block;
+  margin: 6px 0 0;
+  font-family: "Allura", "Cormorant Garamond", cursive;
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.02em;
+  background: linear-gradient(
+    110deg,
+    #8f6b1c 0%,
+    #a88228 38%,
+    #dfbd5d 50%,
+    #a88228 62%,
+    #8f6b1c 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: monogram-foil-shimmer 5.5s ease-in-out infinite;
+}
+.dove-couple-title {
+  font-size: clamp(46px, 12.5vw, 66px);
+}
+.welcome-couple-title {
+  font-size: clamp(48px, 13vw, 68px);
+  margin: 0 0 clamp(18px, 3.5vh, 28px);
+}
+.date-couple-title {
+  font-size: clamp(48px, 13vw, 68px);
+  margin: 0 0 8px;
+}
