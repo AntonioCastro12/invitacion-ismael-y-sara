@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { invitation } from "./invitation.js";
 import { AdminPanel } from "./AdminPanel.jsx";
+import { AlbumSection } from "./AlbumSection.jsx";
 import "./style.css";
 
 const couple = (invitation.displayNames || invitation.names).join(" & ");
@@ -975,15 +976,26 @@ function isAdminRoute() {
   );
 }
 
+function isAlbumRoute() {
+  const params = new URLSearchParams(window.location.search);
+  const albumParam = params.get("album");
+  return (
+    albumParam === "1" ||
+    albumParam === "true" ||
+    window.location.hash.toLowerCase() === "#album-screen"
+  );
+}
+
 function App() {
   const [adminMode, setAdminMode] = useState(isAdminRoute);
+  const [albumMode, setAlbumMode] = useState(isAlbumRoute);
   const [entryStep, setEntryStep] = useState(0);
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [musicStarted, setMusicStarted] = useState(false);
   const audioRef = useRef(null);
   const glintsRef = useRef(null);
   const opened = entryStep === 3;
-  useReveal(opened && !adminMode);
+  useReveal(opened && !adminMode && !albumMode);
 
   const startMusic = () => {
     const audio = audioRef.current;
@@ -1016,7 +1028,10 @@ function App() {
   };
 
   useEffect(() => {
-    const syncRoute = () => setAdminMode(isAdminRoute());
+    const syncRoute = () => {
+      setAdminMode(isAdminRoute());
+      setAlbumMode(isAlbumRoute());
+    };
     window.addEventListener("hashchange", syncRoute);
     window.addEventListener("popstate", syncRoute);
     return () => {
@@ -1028,19 +1043,22 @@ function App() {
   useEffect(() => {
     document.title = adminMode
       ? `Panel de novios · ${couple}`
-      : `${couple} · Invitación de boda`;
-  }, [adminMode]);
+      : albumMode
+        ? `Álbum digital · ${couple}`
+        : `${couple} · Invitación de boda`;
+  }, [adminMode, albumMode]);
 
   useEffect(() => {
-    document.body.style.overflow = adminMode || opened ? "" : "hidden";
+    document.body.style.overflow =
+      adminMode || albumMode || opened ? "" : "hidden";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [adminMode, opened]);
+  }, [adminMode, albumMode, opened]);
 
   useEffect(() => {
     const layer = glintsRef.current;
-    if (adminMode || !opened || !layer) return undefined;
+    if (adminMode || albumMode || !opened || !layer) return undefined;
     let pauseTimer;
     const handleScroll = () => {
       layer.classList.add("is-scroll-active");
@@ -1071,6 +1089,13 @@ function App() {
     window.history.replaceState({}, "", url.toString());
     setAdminMode(false);
   };
+  const exitAlbum = () => {
+    const url = new URL(window.location.href);
+    url.searchParams.delete("album");
+    url.hash = "";
+    window.history.replaceState({}, "", url.toString());
+    setAlbumMode(false);
+  };
   const theme = {
     "--paper": invitation.colors.paper,
     "--rust": invitation.colors.rust,
@@ -1088,6 +1113,15 @@ function App() {
       <div className="app-shell" style={theme}>
         <div className="grain" aria-hidden="true" />
         <AdminPanel onBack={exitAdmin} />
+      </div>
+    );
+  }
+
+  if (albumMode) {
+    return (
+      <div className="app-shell" style={theme}>
+        <div className="grain" aria-hidden="true" />
+        <AlbumSection fullScreen onBack={exitAlbum} />
       </div>
     );
   }
@@ -1259,6 +1293,7 @@ function App() {
         <Itinerary />
         <SaveDate />
         <GiftTable />
+        <AlbumSection />
         <Rsvp />
         <footer
           className="footer"

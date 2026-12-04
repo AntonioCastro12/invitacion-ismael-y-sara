@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   Clock,
   Copy,
+  Download,
   ExternalLink,
   FileSpreadsheet,
   FileText,
@@ -19,8 +20,10 @@ import {
   XCircle,
 } from "lucide-react";
 import { invitation } from "./invitation.js";
+import { SAMPLE_ALBUM_POSTS } from "./AlbumSection.jsx";
+import { downloadAlbumZip } from "./zipDownload.js";
 
-const STORAGE_KEY = "boda-alejandro-valeria-invitados-v1";
+const STORAGE_KEY = "boda-alejandro-valeria-invitados-v2";
 const couple = (invitation.displayNames || invitation.names).join(" & ");
 
 const DEMO_GUESTS = [
@@ -53,30 +56,84 @@ const DEMO_GUESTS = [
   },
   {
     id: "demo-4",
-    name: "Familia López Herrera",
-    places: 3,
-    phone: "5512340004",
-    status: "pending",
-    notes: "",
-    createdAt: "03 jun",
+    name: "Eduardo y Mariana Salazar",
+    places: 2,
+    phone: "5512340007",
+    status: "confirmed",
+    notes: "Un honor acompañarlos como padrinos.",
+    createdAt: "02 jun",
   },
   {
     id: "demo-5",
+    name: "Familia Herrera Soto",
+    places: 5,
+    phone: "5512340008",
+    status: "confirmed",
+    notes: "¡Ya listos para el gran día!",
+    createdAt: "03 jun",
+  },
+  {
+    id: "demo-6",
+    name: "Diego y Daniela Torres",
+    places: 2,
+    phone: "5512340009",
+    status: "confirmed",
+    notes: "Felicidades pareja hermosa.",
+    createdAt: "03 jun",
+  },
+  {
+    id: "demo-7",
+    name: "Familia Ríos Domínguez",
+    places: 3,
+    phone: "5512340010",
+    status: "confirmed",
+    notes: "Con mucho gusto confirmamos.",
+    createdAt: "04 jun",
+  },
+  {
+    id: "demo-8",
+    name: "Familia López Herrera",
+    places: 4,
+    phone: "5512340004",
+    status: "pending",
+    notes: "",
+    createdAt: "04 jun",
+  },
+  {
+    id: "demo-9",
     name: "Andrea Vega y acompañante",
     places: 2,
     phone: "5512340005",
     status: "pending",
     notes: "",
-    createdAt: "03 jun",
+    createdAt: "05 jun",
   },
   {
-    id: "demo-6",
+    id: "demo-10",
+    name: "Familia Castro Aguilar",
+    places: 3,
+    phone: "5512340011",
+    status: "pending",
+    notes: "",
+    createdAt: "05 jun",
+  },
+  {
+    id: "demo-11",
     name: "Lic. Javier Ortiz",
     places: 1,
     phone: "5512340006",
     status: "declined",
     notes: "Viaje de trabajo, les mando un fuerte abrazo.",
-    createdAt: "04 jun",
+    createdAt: "06 jun",
+  },
+  {
+    id: "demo-12",
+    name: "Familia Guzmán Paredes",
+    places: 2,
+    phone: "5512340012",
+    status: "declined",
+    notes: "No podremos viajar, pero les deseamos lo mejor.",
+    createdAt: "06 jun",
   },
 ];
 
@@ -161,6 +218,7 @@ export function AdminPanel({ onBack }) {
   const [statusFilter, setStatusFilter] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [syncMode, setSyncMode] = useState("checking"); // "cloud" | "local" | "checking"
+  const [albumPosts, setAlbumPosts] = useState(SAMPLE_ALBUM_POSTS);
 
   useEffect(() => {
     let active = true;
@@ -179,6 +237,16 @@ export function AdminPanel({ onBack }) {
       .catch(() => {
         if (active) setSyncMode("local");
       });
+
+    fetch("/api/album")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && Array.isArray(data?.posts) && data.posts.length > 0) {
+          setAlbumPosts([...data.posts, ...SAMPLE_ALBUM_POSTS]);
+        }
+      })
+      .catch(() => {});
+
     return () => {
       active = false;
     };
@@ -537,6 +605,109 @@ export function AdminPanel({ onBack }) {
           </div>
         </div>
 
+        {/* Visual Donut & Bar Chart */}
+        {(() => {
+          const total = Math.max(1, metrics.totalPlaces);
+          const r = 46;
+          const C = 2 * Math.PI * r;
+          const confLen = (metrics.confirmedPlaces / total) * C;
+          const pendLen = (metrics.pendingPlaces / total) * C;
+          const declLen = (metrics.declinedPlaces / total) * C;
+          const albumPhotos = albumPosts.filter(
+            (p) => p.mediaType !== "video",
+          ).length;
+          const albumVideos = albumPosts.filter(
+            (p) => p.mediaType === "video",
+          ).length;
+          const albumLikes = albumPosts.reduce(
+            (s, p) => s + (Number(p.likes) || 0),
+            0,
+          );
+          return (
+            <div className="admin-chart-panel">
+              <div className="admin-donut-wrap">
+                <svg
+                  className="admin-donut"
+                  viewBox="0 0 120 120"
+                  role="img"
+                  aria-label={`Confirmados ${metrics.confirmationRate}%`}
+                >
+                  <circle
+                    cx="60"
+                    cy="60"
+                    r={r}
+                    fill="none"
+                    stroke="#eae2d0"
+                    strokeWidth="14"
+                  />
+                  <circle
+                    cx="60"
+                    cy="60"
+                    r={r}
+                    fill="none"
+                    stroke="#2d6a3e"
+                    strokeWidth="14"
+                    strokeDasharray={`${confLen} ${C}`}
+                    strokeDashoffset="0"
+                    transform="rotate(-90 60 60)"
+                  />
+                  <circle
+                    cx="60"
+                    cy="60"
+                    r={r}
+                    fill="none"
+                    stroke="#c9a134"
+                    strokeWidth="14"
+                    strokeDasharray={`${pendLen} ${C}`}
+                    strokeDashoffset={-confLen}
+                    transform="rotate(-90 60 60)"
+                  />
+                  <circle
+                    cx="60"
+                    cy="60"
+                    r={r}
+                    fill="none"
+                    stroke="#b24a2d"
+                    strokeWidth="14"
+                    strokeDasharray={`${declLen} ${C}`}
+                    strokeDashoffset={-(confLen + pendLen)}
+                    transform="rotate(-90 60 60)"
+                  />
+                </svg>
+                <div className="admin-donut-center">
+                  <strong>{metrics.confirmationRate}%</strong>
+                  <span>confirmado</span>
+                </div>
+              </div>
+
+              <div className="admin-chart-legend">
+                <div className="admin-legend-row">
+                  <span className="admin-dot admin-dot--confirmed" />
+                  <span>Confirmados</span>
+                  <strong>{metrics.confirmedPlaces} lug.</strong>
+                </div>
+                <div className="admin-legend-row">
+                  <span className="admin-dot admin-dot--pending" />
+                  <span>Pendientes</span>
+                  <strong>{metrics.pendingPlaces} lug.</strong>
+                </div>
+                <div className="admin-legend-row">
+                  <span className="admin-dot admin-dot--declined" />
+                  <span>No asisten</span>
+                  <strong>{metrics.declinedPlaces} lug.</strong>
+                </div>
+                <div className="admin-album-mini">
+                  <span>
+                    📸 Álbum: <strong>{albumPhotos}</strong> fotos ·{" "}
+                    <strong>{albumVideos}</strong> video(s) ·{" "}
+                    <strong>{albumLikes}</strong> ❤️
+                  </span>
+                </div>
+              </div>
+            </div>
+          );
+        })()}
+
         <div className="admin-export-row">
           <button
             type="button"
@@ -554,6 +725,27 @@ export function AdminPanel({ onBack }) {
           >
             <FileText size={15} aria-hidden="true" /> DESCARGAR PDF
           </button>
+          <button
+            type="button"
+            className="admin-btn admin-btn--secondary"
+            onClick={() =>
+              downloadAlbumZip(
+                albumPosts,
+                `album-boda-${couple.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.zip`,
+              )
+            }
+            disabled={albumPosts.length === 0}
+          >
+            <Download size={15} aria-hidden="true" /> DESCARGAR ÁLBUM (.ZIP)
+          </button>
+          <a
+            className="admin-btn admin-btn--ghost"
+            href={`${window.location.origin}${window.location.pathname}?album=1`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <ExternalLink size={14} aria-hidden="true" /> ABRIR ÁLBUM DIGITAL
+          </a>
         </div>
       </section>
 

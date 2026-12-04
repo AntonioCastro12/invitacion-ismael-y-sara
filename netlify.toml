@@ -14,3 +14,9 @@
   to = "/.netlify/functions/guests"
   status = 200
   force = true
+
+[[redirects]]
+  from = "/api/album"
+  to = "/.netlify/functions/album"
+  status = 200
+  force = true
