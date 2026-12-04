@@ -2,27 +2,103 @@ import React, { useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft,
   Check,
+  CheckCircle2,
+  Clock,
   Copy,
   ExternalLink,
+  FileSpreadsheet,
+  FileText,
   Link2,
   MessageCircle,
   Plus,
   RotateCcw,
+  Search,
   Send,
   Trash2,
   UsersRound,
+  XCircle,
 } from "lucide-react";
 import { invitation } from "./invitation.js";
 
-const STORAGE_KEY = "boda-sara-ismael-invitados-v1";
-
+const STORAGE_KEY = "boda-alejandro-valeria-invitados-v1";
 const couple = (invitation.displayNames || invitation.names).join(" & ");
 
+const DEMO_GUESTS = [
+  {
+    id: "demo-1",
+    name: "Familia Mendoza Castillo",
+    places: 4,
+    phone: "5512340001",
+    status: "confirmed",
+    notes: "¡Ahí estaremos con toda la alegría!",
+    createdAt: "01 jun",
+  },
+  {
+    id: "demo-2",
+    name: "Familia Navarro Morales",
+    places: 4,
+    phone: "5512340002",
+    status: "confirmed",
+    notes: "Muchas bendiciones para los dos.",
+    createdAt: "01 jun",
+  },
+  {
+    id: "demo-3",
+    name: "Carlos y Sofía Ramírez",
+    places: 2,
+    phone: "5512340003",
+    status: "confirmed",
+    notes: "Nos encanta celebrar con ustedes.",
+    createdAt: "02 jun",
+  },
+  {
+    id: "demo-4",
+    name: "Familia López Herrera",
+    places: 3,
+    phone: "5512340004",
+    status: "pending",
+    notes: "",
+    createdAt: "03 jun",
+  },
+  {
+    id: "demo-5",
+    name: "Andrea Vega y acompañante",
+    places: 2,
+    phone: "5512340005",
+    status: "pending",
+    notes: "",
+    createdAt: "03 jun",
+  },
+  {
+    id: "demo-6",
+    name: "Lic. Javier Ortiz",
+    places: 1,
+    phone: "5512340006",
+    status: "declined",
+    notes: "Viaje de trabajo, les mando un fuerte abrazo.",
+    createdAt: "04 jun",
+  },
+];
+
+const STATUS_META = {
+  confirmed: { label: "Confirmado", icon: CheckCircle2 },
+  pending: { label: "Pendiente", icon: Clock },
+  declined: { label: "No asiste", icon: XCircle },
+};
+
 function formatGuestPhone(raw) {
-  const digits = raw.replace(/\D/g, "");
+  const digits = String(raw || "").replace(/\D/g, "");
   if (!digits) return "";
   if (digits.length === 10) return `52${digits}`;
   return digits;
+}
+
+function escapeHtml(value) {
+  return String(value || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
 function buildInvitationLink(guestName, places) {
@@ -62,11 +138,16 @@ function buildDefaultInviteMessage(guestName, places, link) {
 function loadSavedGuests() {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
+    if (!raw) return DEMO_GUESTS;
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
+    if (!Array.isArray(parsed)) return DEMO_GUESTS;
+    return parsed.map((item) => ({
+      status: "pending",
+      notes: "",
+      ...item,
+    }));
   } catch {
-    return [];
+    return DEMO_GUESTS;
   }
 }
 
@@ -77,6 +158,31 @@ export function AdminPanel({ onBack }) {
   const [customMessage, setCustomMessage] = useState("");
   const [copiedType, setCopiedType] = useState("");
   const [savedGuests, setSavedGuests] = useState(loadSavedGuests);
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [syncMode, setSyncMode] = useState("checking"); // "cloud" | "local" | "checking"
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/guests")
+      .then(async (res) => {
+        if (!res.ok) throw new Error("unavailable");
+        return res.json();
+      })
+      .then((data) => {
+        if (!active) return;
+        setSyncMode("cloud");
+        if (Array.isArray(data?.guests) && data.guests.length > 0) {
+          setSavedGuests(data.guests);
+        }
+      })
+      .catch(() => {
+        if (active) setSyncMode("local");
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     try {
@@ -85,6 +191,60 @@ export function AdminPanel({ onBack }) {
       // Ignore storage quota errors in private browsing.
     }
   }, [savedGuests]);
+
+  const metrics = useMemo(() => {
+    const totalFamilies = savedGuests.length;
+    const totalPlaces = savedGuests.reduce(
+      (sum, item) => sum + (Number(item.places) || 0),
+      0,
+    );
+    const confirmedList = savedGuests.filter((g) => g.status === "confirmed");
+    const pendingList = savedGuests.filter((g) => g.status === "pending");
+    const declinedList = savedGuests.filter((g) => g.status === "declined");
+
+    const confirmedPlaces = confirmedList.reduce(
+      (sum, item) => sum + (Number(item.places) || 0),
+      0,
+    );
+    const pendingPlaces = pendingList.reduce(
+      (sum, item) => sum + (Number(item.places) || 0),
+      0,
+    );
+    const declinedPlaces = declinedList.reduce(
+      (sum, item) => sum + (Number(item.places) || 0),
+      0,
+    );
+    const confirmationRate = totalPlaces
+      ? Math.round((confirmedPlaces / totalPlaces) * 100)
+      : 0;
+
+    return {
+      totalFamilies,
+      totalPlaces,
+      confirmedFamilies: confirmedList.length,
+      confirmedPlaces,
+      pendingFamilies: pendingList.length,
+      pendingPlaces,
+      declinedFamilies: declinedList.length,
+      declinedPlaces,
+      confirmationRate,
+    };
+  }, [savedGuests]);
+
+  const filteredGuests = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    return savedGuests.filter((item) => {
+      if (statusFilter !== "all" && item.status !== statusFilter) return false;
+      if (!query) return true;
+      return (
+        item.name.toLowerCase().includes(query) ||
+        String(item.phone || "").includes(query) ||
+        String(item.notes || "")
+          .toLowerCase()
+          .includes(query)
+      );
+    });
+  }, [savedGuests, statusFilter, searchQuery]);
 
   const inviteLink = useMemo(
     () => buildInvitationLink(guestName, places),
@@ -97,7 +257,6 @@ export function AdminPanel({ onBack }) {
   );
 
   const finalMessage = customMessage.trim() ? customMessage : defaultMessage;
-
   const formattedPhone = formatGuestPhone(guestPhone);
   const whatsappUrl = formattedPhone
     ? `https://wa.me/${formattedPhone}?text=${encodeURIComponent(finalMessage)}`
@@ -121,16 +280,50 @@ export function AdminPanel({ onBack }) {
       name: trimmed,
       places,
       phone: guestPhone.trim(),
+      status: "pending",
+      notes: "",
       createdAt: new Date().toLocaleDateString("es-MX", {
         day: "2-digit",
         month: "short",
       }),
     };
     setSavedGuests((current) => [entry, ...current]);
+    if (syncMode === "cloud") {
+      fetch("/api/guests", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(entry),
+      })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (Array.isArray(data?.guests)) setSavedGuests(data.guests);
+        })
+        .catch(() => {});
+    }
+  };
+
+  const updateGuestStatus = (id, nextStatus) => {
+    setSavedGuests((current) =>
+      current.map((item) =>
+        item.id === id ? { ...item, status: nextStatus } : item,
+      ),
+    );
+    if (syncMode === "cloud") {
+      fetch("/api/guests", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, status: nextStatus }),
+      }).catch(() => {});
+    }
   };
 
   const removeGuest = (id) => {
     setSavedGuests((current) => current.filter((item) => item.id !== id));
+    if (syncMode === "cloud") {
+      fetch(`/api/guests?id=${encodeURIComponent(id)}`, {
+        method: "DELETE",
+      }).catch(() => {});
+    }
   };
 
   const handleSendWhatsApp = () => {
@@ -145,22 +338,228 @@ export function AdminPanel({ onBack }) {
     }
   };
 
+  const exportExcel = () => {
+    const rows = savedGuests
+      .map((item, index) => {
+        const statusLabel =
+          STATUS_META[item.status]?.label || STATUS_META.pending.label;
+        return `<tr>
+          <td>${index + 1}</td>
+          <td>${escapeHtml(item.name)}</td>
+          <td style="text-align:center;">${Number(item.places) || 0}</td>
+          <td>${escapeHtml(statusLabel)}</td>
+          <td>${escapeHtml(item.phone || "-")}</td>
+          <td>${escapeHtml(item.notes || "")}</td>
+          <td>${escapeHtml(item.createdAt || "")}</td>
+        </tr>`;
+      })
+      .join("");
+
+    const workbookHtml = `\uFEFF<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+      <head>
+        <meta charset="UTF-8" />
+        <style>
+          table { border-collapse: collapse; font-family: Arial, sans-serif; font-size: 12px; }
+          th { background: #28382B; color: #F2ECE0; padding: 8px 10px; border: 1px solid #C9A134; text-align: left; }
+          td { padding: 7px 10px; border: 1px solid #D9CEB8; }
+          .title { font-size: 16px; font-weight: bold; color: #B24A2D; border: 0; padding: 8px 0; }
+          .summary { background: #F2ECE0; font-weight: bold; }
+        </style>
+      </head>
+      <body>
+        <table>
+          <tr><td colspan="7" class="title">Lista de invitados — Boda de ${escapeHtml(couple)} (${escapeHtml(invitation.dateLabel)})</td></tr>
+          <tr>
+            <th>#</th>
+            <th>Nombre / Familia</th>
+            <th>Lugares</th>
+            <th>Estado</th>
+            <th>WhatsApp</th>
+            <th>Notas / Deseos</th>
+            <th>Fecha</th>
+          </tr>
+          ${rows}
+          <tr class="summary">
+            <td colspan="2">Total (${metrics.totalFamilies} familias)</td>
+            <td style="text-align:center;">${metrics.totalPlaces}</td>
+            <td colspan="4">Confirmados: ${metrics.confirmedPlaces} · Pendientes: ${metrics.pendingPlaces} · No asisten: ${metrics.declinedPlaces}</td>
+          </tr>
+        </table>
+      </body>
+    </html>`;
+
+    const blob = new Blob([workbookHtml], {
+      type: "application/vnd.ms-excel;charset=utf-8",
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `lista-invitados-${couple.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.xls`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const exportPdf = () => {
+    const printWin = window.open("", "_blank", "width=900,height=720");
+    if (!printWin) return;
+
+    const rows = savedGuests
+      .map((item, index) => {
+        const statusLabel =
+          STATUS_META[item.status]?.label || STATUS_META.pending.label;
+        const badgeColor =
+          item.status === "confirmed"
+            ? "#2d6a3e"
+            : item.status === "declined"
+              ? "#9e3c27"
+              : "#8c6b1f";
+        return `<tr>
+          <td>${index + 1}</td>
+          <td><strong>${escapeHtml(item.name)}</strong></td>
+          <td style="text-align:center;">${Number(item.places) || 0}</td>
+          <td><span style="color:${badgeColor};font-weight:600;">${escapeHtml(statusLabel)}</span></td>
+          <td>${escapeHtml(item.phone || "—")}</td>
+          <td>${escapeHtml(item.notes || "—")}</td>
+        </tr>`;
+      })
+      .join("");
+
+    printWin.document.write(`<!doctype html>
+      <html lang="es">
+      <head>
+        <meta charset="UTF-8" />
+        <title>Lista de invitados · ${escapeHtml(couple)}</title>
+        <style>
+          body { font-family: Georgia, serif; color: #28382B; background: #fff; margin: 32px; }
+          .head { text-align: center; border-bottom: 2px solid #C9A134; padding-bottom: 16px; margin-bottom: 22px; }
+          .kicker { font-family: Arial, sans-serif; font-size: 10px; letter-spacing: 0.22em; color: #B24A2D; margin: 0 0 6px; }
+          h1 { margin: 0; font-size: 30px; color: #28382B; }
+          .date { font-family: Arial, sans-serif; font-size: 12px; color: #6d6153; margin-top: 6px; }
+          .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px; }
+          .kpi { border: 1px solid #d4c4ad; background: #FAF6EC; padding: 12px; text-align: center; }
+          .kpi strong { display: block; font-size: 22px; color: #B24A2D; }
+          .kpi span { font-family: Arial, sans-serif; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #6d6153; }
+          table { width: 100%; border-collapse: collapse; font-family: Arial, sans-serif; font-size: 12px; }
+          th { background: #28382B; color: #F2ECE0; padding: 9px 10px; text-align: left; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; }
+          td { padding: 8px 10px; border-bottom: 1px solid #e4d8c3; vertical-align: top; }
+          tr:nth-child(even) td { background: #FDFBF6; }
+          .foot { margin-top: 20px; font-family: Arial, sans-serif; font-size: 11px; color: #7c6f60; text-align: right; }
+          @media print { body { margin: 14mm; } }
+        </style>
+      </head>
+      <body>
+        <div class="head">
+          <p class="kicker">LISTA OFICIAL DE INVITADOS</p>
+          <h1>${escapeHtml(couple)}</h1>
+          <div class="date">${escapeHtml(invitation.dateLabel)}</div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><strong>${metrics.totalFamilies}</strong><span>Familias</span></div>
+          <div class="kpi"><strong>${metrics.totalPlaces}</strong><span>Lugares totales</span></div>
+          <div class="kpi"><strong>${metrics.confirmedPlaces}</strong><span>Confirmados (${metrics.confirmationRate}%)</span></div>
+          <div class="kpi"><strong>${metrics.pendingPlaces}</strong><span>Pendientes</span></div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nombre / Familia</th>
+              <th style="text-align:center;">Lugares</th>
+              <th>Estado</th>
+              <th>Teléfono</th>
+              <th>Notas / Deseos</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <div class="foot">Generado el ${new Date().toLocaleDateString("es-MX", { day: "2-digit", month: "long", year: "numeric" })}</div>
+      </body>
+      </html>`);
+    printWin.document.close();
+    printWin.focus();
+    window.setTimeout(() => {
+      printWin.print();
+    }, 300);
+  };
+
   return (
     <div className="admin-shell">
       <header className="admin-header">
         <button type="button" className="admin-back" onClick={onBack}>
           <ArrowLeft size={15} aria-hidden="true" /> Ver invitación
         </button>
-        <p className="eyebrow">PANEL DE NOVIOS</p>
-        <h1>Enviar invitaciones</h1>
+        <p className="eyebrow">PANEL DE ADMINISTRACIÓN</p>
+        <h1>{couple}</h1>
         <p className="admin-subtitle">
-          Crea el enlace personalizado por nombre o familia y envíalo directo
-          por WhatsApp con su mensaje de invitación.
+          Control de invitados, métricas en tiempo real, envío personalizado por
+          WhatsApp y exportación a Excel y PDF.
         </p>
       </header>
 
+      {/* Metrics Dashboard */}
+      <section className="admin-card" aria-labelledby="admin-metrics-title">
+        <div className="admin-list-head">
+          <div>
+            <h2 id="admin-metrics-title">Métricas de la boda</h2>
+            <p className="admin-help">
+              Resumen de invitaciones enviadas y lugares confirmados.
+            </p>
+          </div>
+          <span className="admin-rate-pill">{metrics.confirmationRate}% conf.</span>
+        </div>
+
+        <div className="admin-metrics-grid">
+          <div className="admin-metric-box">
+            <strong>{metrics.totalFamilies}</strong>
+            <span>Familias</span>
+          </div>
+          <div className="admin-metric-box">
+            <strong>{metrics.totalPlaces}</strong>
+            <span>Lugares totales</span>
+          </div>
+          <div className="admin-metric-box admin-metric-box--confirmed">
+            <strong>{metrics.confirmedPlaces}</strong>
+            <span>Confirmados ({metrics.confirmedFamilies})</span>
+          </div>
+          <div className="admin-metric-box admin-metric-box--pending">
+            <strong>{metrics.pendingPlaces}</strong>
+            <span>Pendientes ({metrics.pendingFamilies})</span>
+          </div>
+        </div>
+
+        <div className="admin-progress-wrap" aria-label="Avance de confirmación">
+          <div className="admin-progress-bar">
+            <span style={{ width: `${metrics.confirmationRate}%` }} />
+          </div>
+          <div className="admin-progress-meta">
+            <span>{metrics.confirmedPlaces} confirmados</span>
+            <span>{metrics.declinedPlaces} no asisten</span>
+          </div>
+        </div>
+
+        <div className="admin-export-row">
+          <button
+            type="button"
+            className="admin-btn admin-btn--excel"
+            onClick={exportExcel}
+            disabled={savedGuests.length === 0}
+          >
+            <FileSpreadsheet size={15} aria-hidden="true" /> DESCARGAR EXCEL
+          </button>
+          <button
+            type="button"
+            className="admin-btn admin-btn--pdf"
+            onClick={exportPdf}
+            disabled={savedGuests.length === 0}
+          >
+            <FileText size={15} aria-hidden="true" /> DESCARGAR PDF
+          </button>
+        </div>
+      </section>
+
+      {/* Create & Send Personalized Invitation */}
       <section className="admin-card" aria-labelledby="admin-form-title">
-        <h2 id="admin-form-title">Datos del invitado o familia</h2>
+        <h2 id="admin-form-title">Enviar invitación personalizada</h2>
 
         <div className="admin-field">
           <label htmlFor="admin-guest-name">Nombre o familia</label>
@@ -203,7 +602,7 @@ export function AdminPanel({ onBack }) {
               inputMode="numeric"
               value={guestPhone}
               onChange={(event) => setGuestPhone(event.target.value)}
-              placeholder="Ej. 4621234567"
+              placeholder="Ej. 5512345678"
             />
           </div>
         </div>
@@ -223,14 +622,10 @@ export function AdminPanel({ onBack }) {
           </div>
           <textarea
             id="admin-message"
-            rows={8}
+            rows={7}
             value={finalMessage}
             onChange={(event) => setCustomMessage(event.target.value)}
           />
-          <small className="admin-help">
-            Si dejas el teléfono vacío, WhatsApp te permitirá elegir el contacto
-            o grupo al enviarlo.
-          </small>
         </div>
 
         <div className="admin-link-box">
@@ -291,12 +686,14 @@ export function AdminPanel({ onBack }) {
         </div>
       </section>
 
+      {/* Full Guest List with Search, Status Filter & Quick Status Toggle */}
       <section className="admin-card" aria-labelledby="admin-list-title">
         <div className="admin-list-head">
           <div>
-            <h2 id="admin-list-title">Invitados guardados</h2>
+            <h2 id="admin-list-title">Lista de invitados</h2>
             <p className="admin-help">
-              Se guardan en este dispositivo para reenviar o copiar rápido.
+              Cambia el estado de cada familia y descarga Excel o PDF en
+              cualquier momento.
             </p>
           </div>
           <button
@@ -304,18 +701,49 @@ export function AdminPanel({ onBack }) {
             className="admin-add-btn"
             onClick={saveCurrentGuest}
           >
-            <Plus size={14} aria-hidden="true" /> Guardar
+            <Plus size={14} aria-hidden="true" /> Agregar
           </button>
         </div>
 
-        {savedGuests.length === 0 ? (
+        <div className="admin-search-box">
+          <Search size={14} aria-hidden="true" />
+          <input
+            type="search"
+            value={searchQuery}
+            onChange={(event) => setSearchQuery(event.target.value)}
+            placeholder="Buscar invitado o familia…"
+            aria-label="Buscar invitado o familia"
+          />
+        </div>
+
+        <div className="admin-filter-tabs" role="tablist">
+          {[
+            ["all", `Todos (${metrics.totalFamilies})`],
+            ["confirmed", `Confirmados (${metrics.confirmedFamilies})`],
+            ["pending", `Pendientes (${metrics.pendingFamilies})`],
+            ["declined", `No asisten (${metrics.declinedFamilies})`],
+          ].map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              role="tab"
+              aria-selected={statusFilter === key}
+              className={`admin-filter-tab ${statusFilter === key ? "is-active" : ""}`}
+              onClick={() => setStatusFilter(key)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        {filteredGuests.length === 0 ? (
           <p className="admin-empty">
-            Aún no has guardado invitados. Al pulsar «Enviar por WhatsApp» o
-            «Guardar» aparecerán aquí.
+            No hay invitados en esta vista. Agrega una familia arriba o cambia
+            el filtro.
           </p>
         ) : (
           <ul className="admin-guest-list">
-            {savedGuests.map((item) => {
+            {filteredGuests.map((item) => {
               const itemLink = buildInvitationLink(item.name, item.places);
               const itemMsg = buildDefaultInviteMessage(
                 item.name,
@@ -335,6 +763,21 @@ export function AdminPanel({ onBack }) {
                       {item.places === 1 ? "lugar" : "lugares"}
                       {item.phone ? ` · ${item.phone}` : ""}
                     </span>
+                    {item.notes && (
+                      <em className="admin-guest-note">“{item.notes}”</em>
+                    )}
+                    <select
+                      className={`admin-status-select admin-status-select--${item.status}`}
+                      value={item.status}
+                      onChange={(event) =>
+                        updateGuestStatus(item.id, event.target.value)
+                      }
+                      aria-label={`Estado de ${item.name}`}
+                    >
+                      <option value="confirmed">✓ Confirmado</option>
+                      <option value="pending">◷ Pendiente</option>
+                      <option value="declined">✕ No asiste</option>
+                    </select>
                   </div>
                   <div className="admin-guest-actions">
                     <a

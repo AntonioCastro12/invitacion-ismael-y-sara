@@ -1,11 +1,11 @@
-// Completa aquí los datos públicos de la invitación. No pongas contraseñas ni datos bancarios.
+// Datos ficticios de demostración para la rama Rama-Publicidad.
 export const invitation = {
-  names: ["Sara Lucia Rodríguez Delgado", "Ismael Anda González"],
-  displayNames: ["Ismael", "Sara"],
-  dateISO: "2027-01-10T14:00:00-06:00",
-  dateLabel: "10 DE ENERO DE 2027",
-  shortDate: "10 · I · 2027",
-  eventDurationHours: 9,
+  names: ["Valeria Mendoza Castillo", "Alejandro Navarro Morales"],
+  displayNames: ["Alejandro", "Valeria"],
+  dateISO: "2027-06-19T16:00:00-06:00",
+  dateLabel: "19 DE JUNIO DE 2027",
+  shortDate: "19 · 06 · 2027",
+  eventDurationHours: 8,
   colors: {
     paper: "#F2ECE0",
     rust: "#B24A2D",
@@ -15,72 +15,78 @@ export const invitation = {
     brown: "#28382B",
     burgundy: "#B24A2D",
   },
-  musicUrl: "/audio/amor-del-bueno.mp3", // Reyli Barba - Amor del Bueno
-  rsvpPhone: "5214622868659", // Número que compartieron, con código de país y sin espacios.
-  rsvpDeadline: "",
+  musicUrl: "/audio/amor-del-bueno.mp3",
+  rsvpPhone: "5215500000000", // Número ficticio de demostración.
+  rsvpDeadline: "30 de mayo de 2027",
   dressCode: "Elegante",
-  godparents: ["Juan Vargas Camacho", "Beatriz Aguilera Rosales"],
+  parents: {
+    bride: ["Roberto Mendoza Herrera", "Patricia Castillo Vega"],
+    groom: ["Fernando Navarro Ríos", "Gabriela Morales Soto"],
+  },
+  godparents: ["Eduardo Salazar Ortiz", "Mariana Delgado Cruz"],
   coverPhoto: {
-    src: "/images/sara-ismael-principal.jpg",
-    alt: "Sara e Ismael, fotografía de su boda",
+    src: "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&crop=faces,top&w=1080&h=1920&q=85",
+    alt: "Alejandro y Valeria, fotografía de boda",
   },
   ceremony: {
-    time: "2:00 p. m.",
-    venue: "Templo Nuevo Nuestra Señora de La Paz",
-    address: "Calle Francisco I. Madero s/n, Pueblo Nuevo, Guanajuato",
+    time: "4:00 p. m.",
+    venue: "Parroquia de Santa Clara",
+    address:
+      "Av. Jardín de los Olivos 450, Col. Centro, San Miguel de Allende, Guanajuato",
     mapsUrl: "",
     wazeUrl: "",
     photo: {
-      src: "/images/templo-ceremonia.jpg",
-      alt: "Fachada del Templo Nuevo Nuestra Señora de La Paz",
+      src: "https://images.unsplash.com/photo-1548625149-fc4a29cf7092?auto=format&fit=crop&w=1200&q=85",
+      alt: "Fachada de la Parroquia de Santa Clara",
       position: "center 45%",
     },
   },
   reception: {
-    time: "2:30 p. m.",
-    venue: "Salón Aurora",
-    address: "Calle Aquiles Serdán 202, Pueblo Nuevo, Guanajuato",
+    time: "6:00 p. m.",
+    venue: "Hacienda Los Laureles",
+    address:
+      "Calzada de la Estación 1280, Zona Dorada, San Miguel de Allende, Guanajuato",
     mapsUrl: "",
     wazeUrl: "",
     photo: {
-      src: "/images/salon-recepcion.jpg",
-      alt: "Fachada del Salón Aurora",
+      src: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=85",
+      alt: "Salón y jardín de Hacienda Los Laureles",
       position: "center center",
     },
   },
   itinerary: [
     {
-      time: "2:00 p. m.",
+      time: "4:00 p. m.",
       title: "Misa",
-      description: "Ceremonia religiosa",
+      description: "Ceremonia religiosa en la parroquia",
     },
     {
-      time: "2:30 p. m.",
+      time: "6:00 p. m.",
       title: "Recepción de invitados",
-      description: "Bienvenida y recibimiento",
-    },
-    {
-      time: "3:00 p. m.",
-      title: "Comida y Banda La Incontrolable",
-      description: "",
-    },
-    {
-      time: "5:00 p. m.",
-      title: "Sonido El General",
-      description: "Equipo de sonido y ambiente",
-    },
-    {
-      time: "6:30 p. m.",
-      title: "Pastel",
-      description: "Corte de pastel y brindis",
+      description: "Cóctel de bienvenida en el jardín",
     },
     {
       time: "7:00 p. m.",
-      title: "Grupo Ley Kondor y vals",
-      description: "Baile y vals tradicional",
+      title: "Comida y banquete",
+      description: "Cena de tres tiempos y brindis",
     },
     {
-      time: "11:00 p. m.",
+      time: "8:30 p. m.",
+      title: "Grupo musical y vals",
+      description: "Primer baile de los novios",
+    },
+    {
+      time: "9:30 p. m.",
+      title: "Pastel",
+      description: "Corte de pastel y mesa de postres",
+    },
+    {
+      time: "10:00 p. m.",
+      title: "Sonido y pista de baile",
+      description: "Música en vivo y celebración",
+    },
+    {
+      time: "1:00 a. m.",
       title: "Cierre",
       description: "Despedida y cierre de celebración",
     },
@@ -88,87 +94,57 @@ export const invitation = {
   giftTable: {
     message:
       "El mejor obsequio es compartir este día tan especial con ustedes. Si gustan hacernos un regalo, será recibido con mucha ilusión y agradecimiento.",
-    links: [], // { label: "Mesa de regalos", url: "https://..." }
+    links: [],
   },
-  passParameter: "pase", // La lista de familias se valida en Netlify Functions.
+  passParameter: "pase",
   photos: [
     {
-      src: "/images/galeria/galeria-01.jpg",
-      alt: "Ismael y Sara en retrato cercano con su anillo de compromiso",
+      src: "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1200&q=85",
+      alt: "Alejandro y Valeria en retrato editorial en blanco y negro",
       tone: "bw",
+      position: "center 20%",
+    },
+    {
+      src: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=85",
+      alt: "Valeria y Alejandro celebrando su compromiso al aire libre",
+      tone: "color",
       position: "center 22%",
     },
     {
-      src: "/images/galeria/galeria-02.jpg",
-      alt: "Sara e Ismael mejilla con mejilla sonriendo",
-      tone: "color",
-      position: "center 25%",
-    },
-    {
-      src: "/images/galeria/galeria-03.jpg",
-      alt: "Ismael con traje negro de gala junto a arreglos florales",
-      tone: "bw",
-      position: "center 12%",
-    },
-    {
-      src: "/images/galeria/galeria-04.jpg",
-      alt: "Sara con vestido de novia y ramo de rosas blancas",
-      tone: "color",
-      position: "center 12%",
-    },
-    {
-      src: "/images/galeria/galeria-05.jpg",
-      alt: "Retrato de Ismael con traje negro y boutonnière de rosa blanca",
-      tone: "bw",
-      position: "center 18%",
-    },
-    {
-      src: "/images/galeria/galeria-06.jpg",
-      alt: "Retrato de Sara con tiara, velo y ramo de rosas",
-      tone: "color",
-      position: "center 18%",
-    },
-    {
-      src: "/images/galeria/galeria-07.jpg",
-      alt: "Manos de Sara e Ismael mostrando sus anillos sobre el ramo",
+      src: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=85",
+      alt: "Detalle romántico de boda en blanco y negro",
       tone: "bw",
       position: "center center",
     },
     {
-      src: "/images/galeria/galeria-08.jpg",
-      alt: "Sara e Ismael abrazados bajo un arco de flores blancas",
+      src: "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=1200&q=85",
+      alt: "Valeria y Alejandro paseando juntos al atardecer",
       tone: "color",
       position: "center 20%",
     },
     {
-      src: "/images/galeria/galeria-09.jpg",
-      alt: "Sara e Ismael de cuerpo completo bajo arco floral al atardecer",
-      tone: "color",
-      position: "center 16%",
+      src: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=85",
+      alt: "Arreglo floral y mesa de celebración en blanco y negro",
+      tone: "bw",
+      position: "center center",
     },
     {
-      src: "/images/galeria/galeria-10.jpg",
-      alt: "Retrato de Sara e Ismael con ramo de rosas blancas",
+      src: "https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1200&q=85",
+      alt: "Retrato cálido de los novios rodeados de flores",
+      tone: "color",
+      position: "center 20%",
+    },
+    {
+      src: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&q=85",
+      alt: "Instante de amor de los novios en blanco y negro",
       tone: "bw",
       position: "center 20%",
     },
     {
-      src: "/images/galeria/galeria-11.jpg",
-      alt: "Sara e Ismael paseando juntos en una calle empedrada",
+      src: "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1200&q=85",
+      alt: "Anillos y ramo de boda en fotografía editorial",
       tone: "color",
-      position: "center 16%",
-    },
-    {
-      src: "/images/galeria/galeria-12.jpg",
-      alt: "Sara e Ismael en elegante retrato de boda con ramo blanco",
-      tone: "bw",
-      position: "center 16%",
-    },
-    {
-      src: "/images/galeria/galeria-13.jpg",
-      alt: "Detalle de retrato de Ismael con esmoquin y moño negro",
-      tone: "bw",
-      position: "center 20%",
+      position: "center center",
     },
   ],
 };

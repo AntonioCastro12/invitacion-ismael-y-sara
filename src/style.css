@@ -5680,3 +5680,253 @@ img {
   color: var(--rust);
   margin-right: 4px;
 }
+
+
+/* Parents of the bride & groom card (Rama-Publicidad) */
+.parents-card {
+  max-width: 440px;
+  margin: 26px auto 0;
+  padding: 28px 20px 26px;
+  border: 1px solid #c9a13485;
+  outline: 1px solid #d4af373d;
+  outline-offset: -7px;
+  background: linear-gradient(160deg, #faf6ec 0%, #eee6d6 100%);
+  box-shadow: 0 14px 32px #4d3b1f14;
+  text-align: center;
+}
+.parents-card > svg {
+  color: var(--sage);
+  margin-bottom: 6px;
+}
+.parents-card .eyebrow {
+  color: var(--rust);
+}
+.parents-card h3 {
+  margin: 8px 0 20px;
+  color: #9e7a24;
+  font-family: "Allura", "Cormorant Garamond", cursive !important;
+  font-weight: 400 !important;
+  font-size: clamp(38px, 9.5vw, 48px) !important;
+  line-height: 1.08 !important;
+}
+.parents-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.parents-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.parents-role {
+  margin-bottom: 4px;
+  color: var(--rust);
+  font:
+    600 9.5px "DM Sans",
+    sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.parents-group strong {
+  color: var(--brown);
+  font:
+    500 18px/1.35 "Cormorant Garamond",
+    serif;
+}
+.parents-divider {
+  width: 64px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c9a13499, transparent);
+}
+.details.is-visible .parents-card {
+  animation: card-rise-soft 0.85s 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+
+/* Keep portrait cover photo faces cleanly framed above the bottom hero card */
+.welcome-photo-image {
+  object-position: center 20%;
+}
+
+
+/* Admin metrics dashboard, export buttons & guest status list */
+.admin-rate-pill {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid #c9a13485;
+  background: #f6efe0;
+  color: var(--rust);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.admin-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.admin-metric-box {
+  padding: 14px 10px;
+  border: 1px solid #e4d8c3;
+  background: #faf6ec;
+  text-align: center;
+}
+.admin-metric-box strong {
+  display: block;
+  color: var(--brown);
+  font:
+    600 28px/1.1 "Cormorant Garamond",
+    serif;
+}
+.admin-metric-box span {
+  display: block;
+  margin-top: 4px;
+  color: #776958;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.admin-metric-box--confirmed strong {
+  color: #2d6a3e;
+}
+.admin-metric-box--pending strong {
+  color: #9e7a24;
+}
+.admin-progress-wrap {
+  margin: 12px 0 16px;
+}
+.admin-progress-bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: #eae2d0;
+  overflow: hidden;
+}
+.admin-progress-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--rust), var(--gold));
+  transition: width 0.35s ease;
+}
+.admin-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  color: #7c6f60;
+  font-size: 11px;
+}
+.admin-export-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.admin-btn--excel {
+  background: #235737;
+  color: #f6f1e7;
+}
+.admin-btn--pdf {
+  background: var(--rust);
+  color: #fff6e9;
+}
+.admin-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.admin-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  margin-bottom: 10px;
+  border: 1px solid #d4c4ad;
+  border-radius: 4px;
+  background: #fdfaf3;
+  color: #847768;
+}
+.admin-search-box input {
+  width: 100%;
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  color: var(--brown);
+  font-size: 13.5px;
+  outline: none;
+}
+.admin-filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.admin-filter-tab {
+  padding: 6px 10px;
+  border: 1px solid #d9ccb4;
+  border-radius: 999px;
+  background: #fdfaf3;
+  color: #6d6153;
+  font-size: 11px;
+  font-weight: 500;
+}
+.admin-filter-tab.is-active {
+  border-color: var(--rust);
+  background: var(--rust);
+  color: #fff8ee;
+}
+.admin-guest-note {
+  color: #776958;
+  font:
+    italic 13px/1.35 "Cormorant Garamond",
+    serif;
+}
+.admin-status-select {
+  margin-top: 6px;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #d4c4ad;
+  font-size: 11px;
+  font-weight: 600;
+  background: #fffcf5;
+  color: var(--brown);
+}
+.admin-status-select--confirmed {
+  border-color: #2d6a3e66;
+  background: #eaf4ed;
+  color: #235737;
+}
+.admin-status-select--pending {
+  border-color: #c9a13485;
+  background: #faf3df;
+  color: #8c6b1f;
+}
+.admin-status-select--declined {
+  border-color: #b24a2d66;
+  background: #f9ebe6;
+  color: #9e3c27;
+}
+
+.admin-sync-badge {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+}
+.admin-sync-badge--cloud {
+  background: #eaf4ed;
+  border: 1px solid #2d6a3e55;
+  color: #235737;
+}
+.admin-sync-badge--local,
+.admin-sync-badge--checking {
+  background: #f6efe0;
+  border: 1px solid #c9a13466;
+  color: #7c6f60;
+}

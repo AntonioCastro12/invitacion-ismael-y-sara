@@ -213,7 +213,17 @@ function Envelope({ step, onOpen, onContinue, onEnter, onStartMusic }) {
           <span className="date-couple-title">{couple}</span>
           <p className="date-invitation">TE ESPERAMOS</p>
           <p className="welcome-date">
-            10 <i>·</i> 01 <i>·</i> 2027
+            {invitation.shortDate.split("·").map((part, idx, arr) => (
+              <React.Fragment key={idx}>
+                {part.trim()}
+                {idx < arr.length - 1 && (
+                  <>
+                    {" "}
+                    <i>·</i>{" "}
+                  </>
+                )}
+              </React.Fragment>
+            ))}
           </p>
           <button
             type="button"
@@ -407,7 +417,7 @@ function CalendarActions() {
     const ics = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
-      "PRODID:-//RCM Invitaciones//Sara e Ismael//ES",
+      `PRODID:-//RCM Invitaciones//${couple}//ES`,
       "BEGIN:VEVENT",
       `UID:${Date.now()}@rcm-invitaciones`,
       `DTSTAMP:${formatCalendarDate(new Date())}`,
@@ -424,7 +434,7 @@ function CalendarActions() {
     );
     const link = document.createElement("a");
     link.href = url;
-    link.download = "boda-sara-ismael.ics";
+    link.download = "boda-alejandro-valeria.ics";
     link.click();
     URL.revokeObjectURL(url);
   };
@@ -542,7 +552,7 @@ function Gallery({ active }) {
 }
 
 function mapLinks(details) {
-  const query = [details.venue, details.address, "Pueblo Nuevo, Guanajuato"]
+  const query = [details.venue, details.address]
     .filter(Boolean)
     .join(", ");
   return {
@@ -769,14 +779,28 @@ function Rsvp() {
 
   const submit = (event) => {
     event.preventDefault();
-    if (attending)
-      setResponse({
+    if (attending) {
+      const payload = {
         name: guestName.trim(),
         attending: attending === "yes",
         partySize,
         wishes: wishes.trim(),
         familyName: isRealPass ? family.pass.name : "",
-      });
+      };
+      setResponse(payload);
+      // Save RSVP automatically to Netlify Blobs when deployed on Netlify
+      fetch("/api/guests", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: payload.name,
+          familyName: payload.familyName,
+          places: payload.attending ? payload.partySize : 1,
+          status: payload.attending ? "confirmed" : "declined",
+          notes: payload.wishes,
+        }),
+      }).catch(() => {});
+    }
   };
 
   return (
@@ -1199,6 +1223,28 @@ function App() {
               beige, marfil o tonos similares, reservados para la novia.
             </p>
           </div>
+          {invitation.parents && (
+            <div className="parents-card" aria-label="Nuestros padres">
+              <Heart size={18} aria-hidden="true" />
+              <p className="eyebrow">CON EL AMOR Y LA BENDICIÓN DE</p>
+              <h3>Nuestros padres</h3>
+              <div className="parents-grid">
+                <div className="parents-group">
+                  <span className="parents-role">Padres de la novia</span>
+                  {invitation.parents.bride.map((name) => (
+                    <strong key={name}>{name}</strong>
+                  ))}
+                </div>
+                <span className="parents-divider" aria-hidden="true" />
+                <div className="parents-group">
+                  <span className="parents-role">Padres del novio</span>
+                  {invitation.parents.groom.map((name) => (
+                    <strong key={name}>{name}</strong>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
           <div className="godparents-card">
             <Heart size={18} aria-hidden="true" />
             <p className="eyebrow">CON LA BENDICIÓN DE</p>

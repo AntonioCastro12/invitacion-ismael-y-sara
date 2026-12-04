@@ -8,3 +8,9 @@
   to = "/.netlify/functions/invitation-pass"
   status = 200
   force = true
+
+[[redirects]]
+  from = "/api/guests"
+  to = "/.netlify/functions/guests"
+  status = 200
+  force = true
